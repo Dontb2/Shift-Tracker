@@ -60,7 +60,7 @@ body.locked>*:not(#lock){display:none!important}
 <body class="locked">
 <div id="lock"><div class="lbox" id="lbox">
  <div class="lg">⏱️</div><h2>Shift Tracker</h2><div class="mu" id="lS" style="text-align:center"></div>
- <label for="lN">Buong pangalan (Full name)</label><input id="lN" autocomplete="name" autocapitalize="words" placeholder="hal. Juan Dela Cruz">
+ <div id="lNw"><label for="lN" id="lNl">Buong pangalan (Full name)</label><input id="lN" autocomplete="name" autocapitalize="words" placeholder="hal. Juan Dela Cruz"></div>
  <div id="lSetup" style="display:none">
   <label for="lP1">Recovery passcode (backup lang, 6+ characters)</label><div class="pw"><input id="lP1" type="password" autocomplete="new-password"><button type="button" class="eye" data-for="lP1" aria-label="Ipakita o itago ang passcode">👁️</button></div>
   <label for="lP2">Ulitin ang recovery passcode</label><div class="pw"><input id="lP2" type="password" autocomplete="new-password"><button type="button" class="eye" data-for="lP2" aria-label="Ipakita o itago ang passcode">👁️</button></div>
@@ -69,9 +69,9 @@ body.locked>*:not(#lock){display:none!important}
   <div class="mu" style="margin-top:8px;font-size:12px">⚠️ Kapag nakalimutan ang passcode at walang biometrics, hindi na mababawi ang data. Mag-backup paminsan-minsan.</div>
  </div>
  <div id="lLogin" style="display:none">
-  <button id="lBio">👆 Login gamit ang biometrics</button>
+  <button id="lBio">👆 Mag-login gamit ang biometrics</button>
   <details id="lRec" style="margin-top:14px"><summary class="mu" style="font-weight:normal;text-align:center">🔑 Recovery passcode (backup lang)</summary>
-   <div class="mu" style="font-size:12px;margin-top:6px">Gamitin lang kung hindi gumagana ang biometrics. Pagkatapos mag-login, pwede mong i-reset ang biometrics.</div>
+   <div class="mu" id="lRecT" style="font-size:12px;margin-top:6px">Gamitin lang kung hindi gumagana ang biometrics. Pagkatapos mag-login, pwede mong i-reset ang biometrics.</div>
    <label for="lP">Recovery passcode</label><div class="pw"><input id="lP" type="password" autocomplete="current-password"><button type="button" class="eye" data-for="lP" aria-label="Ipakita o itago ang passcode">👁️</button></div>
    <button id="lPw" class="b-in">Login gamit ang recovery passcode</button></details>
  </div>
@@ -492,29 +492,31 @@ function bad(){var f=(+localStorage.getItem('stF')||0)+1;localStorage.setItem('s
   lerr(f>=5?'Maraming maling subok. Maghintay ng '+lockWait()+' segundo.':'Hindi tugma ang pangalan o passcode.')}
 function eyes(){document.querySelectorAll('.eye').forEach(function(b){$(b.getAttribute('data-for')).type='password';b.textContent='👁️'})}
 function hideLock(){eyes();document.body.classList.remove('locked');$('lock').className=''}
-function showLock(){eyes();var v=vault();document.body.classList.add('locked');$('lock').className='on';$('lbox').style.display='';$('splash').className='';
+function showLock(auto){eyes();var v=vault();document.body.classList.add('locked');$('lock').className='on';$('lbox').style.display='';$('splash').className='';
   $('lSetup').style.display=v?'none':'';$('lLogin').style.display=v?'':'none';
-  $('lS').textContent=v?'Mag-login para mabuksan ang data mo':'Unang beses? Gumawa ng account (naka-encrypt sa device mo)';
+  if(v){$('lRecT').after($('lNw'));$('lNl').textContent='Buong pangalan (kailangan sa recovery)'}else{$('lSetup').before($('lNw'));$('lNl').textContent='Buong pangalan (Full name)'}
+  $('lS').textContent=v?(v.cred&&bioOK?'Biometrics lang ang kailangan para mag-login':'Mag-login para mabuksan ang data mo'):'Unang beses? Gumawa ng account (naka-encrypt sa device mo)';
   var hb=!!(v&&v.cred&&bioOK);$('lBio').style.display=hb?'':'none';$('lRec').open=!hb;
   $('lBt').textContent=bioOK?'Fingerprint / Face unlock ang gagamitin sa login':'Hindi available ang biometrics dito (kailangan ng HTTPS at phone na may fingerprint/Face). Passcode muna ang gagamitin.';
-  $('lBc').disabled=true;$('lBc').checked=bioOK;lerr('');gate()}
-function lockUI(){if(!started||document.body.classList.contains('locked'))return;$('lN').value='';showLock()}
-function splash(name){var f=name.trim().split(' ')[0];f=f.charAt(0).toUpperCase()+f.slice(1);$('spH').textContent='Maligayang pagdating, '+f+'!';
+  $('lBc').disabled=true;$('lBc').checked=bioOK;lerr('');if(gate()&&auto&&hb&&!document.hidden)setTimeout(bioLogin,400)}
+function lockUI(auto){if(!started||document.body.classList.contains('locked'))return;$('lN').value='';showLock(auto===true)}
+function splash(name){var f=(name||'').trim().split(' ')[0];f=f.charAt(0).toUpperCase()+f.slice(1);$('spH').textContent='Maligayang pagdating'+(f?', '+f:'')+'!';
   $('lbox').style.display='none';$('splash').className='on';var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(function(){$('lock').className='on out';document.body.classList.remove('locked');setTimeout(hideLock,520)},rm?500:2400)}
 function startApp(d){if(d)S=d;S.q=S.q||{};S.alerts=S.alerts||{};S.logs=S.logs||{};S.sched=S.sched||[];$('autoIn').checked=S.autoOn!==false;payFill();all();tick();
-  if(!ticker)ticker=setInterval(function(){tick();render();tomo();payUI();if(Date.now()-lastAct>IDLE_MS)lockUI()},1000)}
+  if(!ticker)ticker=setInterval(function(){tick();render();tomo();payUI();if(Date.now()-lastAct>IDLE_MS)lockUI(true)},1000)}
 function okLogin(dek,name,fresh,rec){localStorage.removeItem('stF');localStorage.removeItem('stL');DEK=dek;lastAct=Date.now();lerr('');['lP','lP1','lP2'].forEach(function(i){$(i).value=''});
   if(started){hideLock();return}
-  function go(d){started=true;startApp(d);splash(name);if(rec&&bioOK)setTimeout(function(){ask('Naka-login ka gamit ang recovery passcode. I-set up ulit ang biometrics ng phone na ito?',function(){$('secBio').click()})},3300)}
+  function go(d){started=true;startApp(d);if(name&&!S.me){S.me=name.trim().replace(/\s+/g,' ');save()}splash(name||S.me);if(rec&&bioOK)setTimeout(function(){ask('Naka-login ka gamit ang recovery passcode. I-set up ulit ang biometrics ng phone na ito?',function(){$('secBio').click()})},3300)}
   if(fresh)return go(fresh);
   dec(localStorage.getItem(DK)).then(go).catch(function(){DEK=null;lerr('Sira o hindi mabasa ang data. Subukan ang backup.')})}
 
 $('lPw').onclick=function(){if(!gate())return;var nm=$('lN').value,pw=$('lP').value,v=vault();if(!nm.trim()||!pw){lerr('Ilagay ang pangalan at passcode.');return}
   lerr('Chine-check…');pb(pw+'\u0000'+nn(nm),ub(v.ks),v.it).then(function(k){return unwrap(v.wd,ub(v.wiv),k,true)}).then(function(d){okLogin(d,nm,null,true)}).catch(function(){bad()})};
-$('lBio').onclick=function(){if(!gate())return;var nm=$('lN').value,v=vault();if(!nm.trim()){lerr('Ilagay muna ang buong pangalan.');return}
-  pb(nn(nm),ub(v.ns),100000,true).then(function(h){if(b64(h)!==v.nh)throw 'n';return bioChk(v.cred)}).then(function(){return idb('get')})
-  .then(function(dk){return unwrap(v.bw,ub(v.biv),dk,false)}).then(function(d){okLogin(d,nm)}).catch(function(e){if(e==='n')bad();else lerr('Hindi nag-match ang biometrics o na-cancel. Gamitin ang passcode.')})};
+function bioLogin(){if(!gate())return;var v=vault();if(!v||!v.cred||!document.body.classList.contains('locked'))return;lerr('');
+  bioChk(v.cred).then(function(){return idb('get')}).then(function(dk){return unwrap(v.bw,ub(v.biv),dk,false)}).then(function(d){okLogin(d,null)})
+  .catch(function(){lerr('Hindi nag-match o na-cancel ang biometrics. I-tap ang button para subukan ulit, o gamitin ang recovery passcode.')})}
+$('lBio').onclick=bioLogin;
 $('lGo').onclick=function(){var nm=$('lN').value.trim().replace(/\s+/g,' '),p1=$('lP1').value,p2b=$('lP2').value;
   if(nm.split(' ').length<2){lerr('Ilagay ang buong pangalan (first at last name).');return}
   if(p1.length<6){lerr('Dapat 6 pataas ang passcode.');return}if(p1!==p2b){lerr('Hindi magkapareho ang passcode.');return}
@@ -524,7 +526,7 @@ $('lGo').onclick=function(){var nm=$('lN').value.trim().replace(/\s+/g,' '),p1=$
   (want?bioNew(nm).then(function(c){cred=c}).catch(function(){throw 'b'}):Promise.resolve())
   .then(function(){return cs.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt'])}).then(function(k){dek=k;return pb(nn(nm),ns,100000,true)})
   .then(function(h){V.nh=b64(h);return pb(p1+'\u0000'+nn(nm),ks,it)}).then(function(kek){return wrap(dek,wiv,kek)})
-  .then(function(w){V.wd=w;return cred?bioBind(dek,V,cred):0}).then(function(){DEK=dek;if(old&&Array.isArray(old.sched)&&old.logs)S=old;return enc(JSON.stringify(S))})
+  .then(function(w){V.wd=w;return cred?bioBind(dek,V,cred):0}).then(function(){DEK=dek;if(old&&Array.isArray(old.sched)&&old.logs)S=old;S.me=nm;return enc(JSON.stringify(S))})
   .then(function(c){localStorage.setItem(VK,JSON.stringify(V));localStorage.setItem(DK,c);localStorage.removeItem(KEY);okLogin(dek,nm,S)})
   .catch(function(e){DEK=null;lerr(e==='b'?'Hindi na-set up ang biometrics. Subukan ulit.':'Hindi nagawa ang vault. Subukan ulit.')})};
 
@@ -535,13 +537,13 @@ $('secBio').onclick=function(){var v=vault();if(!v)return;
   .catch(function(){$('secM').textContent='Hindi na-enable (kailangan ng HTTPS at fingerprint/Face sa phone).'})};
 $('secWipe').onclick=function(){ask('BURAHIN LAHAT ng account, data at biometrics sa device na ito? Hindi na ito mababawi kung walang backup.',function(){
   [VK,DK,KEY,'stF','stL'].forEach(function(k){localStorage.removeItem(k)});idb('del').catch(function(){}).then(function(){location.reload()})})};
-$('bLock').onclick=lockUI;
+$('bLock').onclick=function(){lockUI(false)};
 document.querySelectorAll('.eye').forEach(function(b){b.onclick=function(){var i=$(b.getAttribute('data-for')),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'🙈':'👁️'}});
 ['pointerdown','keydown','touchstart'].forEach(function(e){document.addEventListener(e,function(){lastAct=Date.now()},{passive:true})});
-var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>60000)lockUI()});
+var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>60000)lockUI(true)});
 
 if(!cs){$('lSetup').style.display='none';$('lLogin').style.display='none';$('lS').textContent='';lerr('Hindi sinusuportahan ng browser na ito ang encryption. Buksan sa HTTPS o sa updated na browser.')}
-else bioAvail().then(function(a){bioOK=a;secUI();showLock()})
+else bioAvail().then(function(a){bioOK=a;secUI();showLock(true)})
 </script>
 </body>
 </html>
