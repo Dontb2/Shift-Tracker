@@ -60,7 +60,7 @@ body.locked>*:not(#lock){display:none!important}
 #lMode{text-align:center;font-weight:700;font-size:18px;margin:10px 0 2px}.lbox button.lnk{width:auto;margin:0;padding:0 4px;background:none;border:0;color:#2f6fb5;text-decoration:underline;font:inherit;display:inline}
 #lWarn{background:rgba(245,160,74,.15);border:1px solid #f5a04a;border-radius:10px;padding:8px;margin:10px 0;font-size:12px;line-height:1.5}
 .lg{overflow:hidden}.lg img{width:100%;height:100%;object-fit:cover;display:block}
-.pw{position:relative}.pw input{padding-right:46px}.lbox .pw .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:auto;margin:0;min-height:0;padding:6px 10px;background:transparent;color:var(--mu);font-size:18px}
+.pw{position:relative}.pw input{padding-right:46px}.pw .eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:auto;margin:0;min-height:0;padding:6px 10px;background:transparent;color:var(--mu);font-size:18px}
 /* ===== GAMING HUD ===== */
 html{background:var(--bg)}
 body{font-family:HudB,Arial,sans-serif;font-weight:600;font-size:16px;padding-bottom:30px;background:transparent}
@@ -102,7 +102,7 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
 #lock{background:radial-gradient(520px 420px at 50% 0,#1c1650,#070a14 75%)}
 .lbox{border-color:var(--pri);box-shadow:0 0 30px rgba(34,217,245,.3)}
 .lg{background:#111a36;box-shadow:0 0 18px rgba(179,107,255,.7)}
-#lMode{color:var(--pri);font-size:16px}.lbox button.lnk{color:var(--pri);box-shadow:none;text-transform:none}.lbox .pw .eye{box-shadow:none}
+#lMode{color:var(--pri);font-size:16px}.lbox button.lnk{color:var(--pri);box-shadow:none;text-transform:none}.pw .eye{box-shadow:none}
 #lRestore,#pEye{color:var(--tx)!important;box-shadow:none}
 #upd{background:#161f3b!important;border:1px solid var(--pri)}#updB{background:var(--pri)!important;color:#04121a!important}
 #toTop{position:fixed;right:max(14px,calc(50% - 266px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;width:52px;height:52px;padding:0;border-radius:50%;font-size:20px;background:linear-gradient(135deg,var(--pri),var(--vio));box-shadow:0 0 18px rgba(34,217,245,.7);opacity:0;visibility:hidden;transform:translateY(20px);transition:opacity .25s,transform .25s,visibility .25s}
@@ -112,7 +112,7 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
 #gSum{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none}#gSum::-webkit-details-marker{display:none}
 #gSum .tgl{flex:none;font-size:12px;letter-spacing:1px;color:var(--pri);border:1px solid var(--pri);border-radius:8px;padding:5px 10px}
 #gSum .tgl::after{content:"SHOW ▾"}#gDet[open] #gSum .tgl::after{content:"HIDE ▴"}
-#who{font-family:HudD,HudB,Arial,sans-serif;font-weight:800;font-size:15px;letter-spacing:.8px;text-transform:uppercase;overflow-wrap:anywhere;color:#fff;margin-top:8px;padding:5px 10px;border-left:4px solid var(--ok);background:rgba(47,245,138,.14);border-radius:0 8px 8px 0;text-shadow:0 0 10px rgba(47,245,138,.7)}
+#who{font-size:13px;color:rgba(255,255,255,.85);overflow-wrap:anywhere;margin-top:2px}
 #who:empty{display:none}#who::before{content:"👤 "}
 #net{font-size:13px;margin-top:8px;white-space:nowrap;color:var(--tx)}
 </style>
@@ -143,8 +143,8 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
 </div>
 <div id="splash"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="rg" cx="60" cy="60" r="52"/><path class="ck" d="M38 62 L54 78 L84 44"/></svg><h2 id="spH"></h2><p>Binubuksan ang Shift Tracker…</p><div class="sbar"><i></i></div></div></div>
 <div class="hd" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;background:linear-gradient(135deg,#1f3a5f,#2f6fb5);color:#fff;padding:12px 14px;border-radius:14px">
-  <div style="min-width:0"><h1>Shift Tracker</h1><div class="sub" id="today" style="margin-bottom:0"></div><div id="who"></div></div>
-  <div style="text-align:right"><div id="nowClock" style="font-size:26px;font-weight:bold;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:6px;color:#fff"></div><button id="bLock" class="b-sm" style="background:rgba(255,255,255,.2);margin-top:6px">🔒 I-lock</button><div id="net"></div></div>
+  <div style="min-width:0;flex:1"><h1>Shift Tracker</h1><div class="sub" id="today" style="margin-bottom:0"></div><div id="who"></div></div>
+  <div style="text-align:right;flex:0 0 150px"><div id="nowClock" style="font-size:26px;font-weight:bold;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:6px;color:#fff"></div><button id="bLock" class="b-sm" style="background:rgba(255,255,255,.2);margin-top:6px">🔒 I-lock</button><div id="net"></div></div>
 </div>
 
 <div class="card" id="guide" style="border-color:var(--pri)">
@@ -295,9 +295,15 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
 </details></div>
 
 <div class="card"><details><summary class="sm sm-lock">🔐 Seguridad</summary>
-  <div class="mu" style="margin:8px 0;line-height:1.6">• Login = biometrics. Passcode ang 2nd option kung na-cancel o hindi gumana ang biometrics.<br>• Naka-encrypt (AES-256) ang lahat ng log at schedule sa device mo.<br>• Auto-lock pag 5 min walang gamit o 15 seconds na naka-minimize.<br>• Naka-block ang pag-send ng data palabas ng page.<br>• Encrypted din ang backup file; kailangan ang passcode ng backup para ma-restore.</div>
-  <div class="row"><button id="secBio"></button><button id="secWipe" class="b-out">Burahin lahat</button></div>
-  <div class="mu" id="secM" style="margin-top:6px"></div>
+  <div class="mu" style="margin:8px 0;line-height:1.6">• Kapag NAKA-ON ang biometrics: biometrics o passcode ang pang-login. Kapag NAKA-OFF: passcode lang.<br>• Naka-encrypt (AES-256) ang lahat ng log at schedule sa device mo.<br>• Auto-lock pag 5 min walang gamit o 15 seconds na naka-minimize.<br>• Naka-block ang pag-send ng data palabas ng page.<br>• Encrypted din ang backup file; kailangan ang passcode ng backup para ma-restore.</div>
+  <div id="secSt" class="note info" style="display:block;font-weight:700"></div>
+  <div id="secCtl">
+   <label class="mu" for="secP" style="display:block;margin:10px 0 4px">I-type ang passcode mo bago baguhin ang biometrics</label>
+   <div class="pw"><input id="secP" type="password" autocomplete="current-password"><button type="button" class="eye" data-for="secP" aria-label="Ipakita o itago ang passcode">👁️</button></div>
+   <div class="row" style="margin-top:8px"><button id="secBio"></button><button id="secOff" class="b-br">I-off ang biometrics</button></div>
+  </div>
+  <div id="secM" role="status" style="margin-top:8px;font-weight:700"></div>
+  <div class="row" style="margin-top:14px"><button id="secWipe" class="b-out">Burahin lahat ng account at data</button></div>
 </details></div>
 
 <div id="upd" style="display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:var(--pri);color:#fff;padding:10px 12px;border-radius:12px;align-items:center;gap:10px"><span style="flex:1">✨ May bagong update ang app.</span><button class="b-sm" id="updB" style="background:#fff;color:#1f3a5f">I-reload</button></div>
@@ -582,14 +588,15 @@ function lRender(){var v=vault(),reg=lView==='register';
   b=$('lRg');if(b)b.onclick=function(){lView='register';lerr('');lRender()}}
 function showLock(auto){eyes();if(payShow){payShow=false;$('pEye').textContent='👁️';if(started){payUI();hist()}}var v=vault();document.body.classList.add('locked');$('lock').className='on';$('lbox').style.display='';$('splash').className='';
   lView='login';lRender();
-  var hb=!!(v&&v.cred&&bioOK);$('lBio').style.display=hb?'':'none';$('lBio').textContent='👆 Login gamit ang biometrics';$('lRec').open=!hb;
+  var hb=!!(v&&v.cred&&bioOK);$('lBio').style.display=hb?'':'none';$('lBio').textContent='👆 Login gamit ang biometrics';$('lRec').open=!hb;$('secM').textContent='';$('secP').value='';
+  $('lRecT').textContent=hb?'Backup option ito kung na-cancel mo ang biometrics o hindi ito gumana.':'Naka-off ang biometrics sa account na ito. Passcode ang gamitin.';
   $('lBt').textContent=bioOK?'Fingerprint / Face unlock ang gagamitin sa login':'Walang biometrics dito (kailangan ng HTTPS at phone na may fingerprint/Face). Passcode muna ang gamitin.';
   $('lBc').disabled=true;$('lBc').checked=bioOK;lerr('');if(gate()&&auto&&hb&&!document.hidden)setTimeout(function(){bioLogin(true)},400)}
 function lockUI(auto){if(!started||document.body.classList.contains('locked'))return;$('lN').value='';showLock(auto===true)}
 function splash(name){var f=(name||'').trim().split(' ')[0];f=f.charAt(0).toUpperCase()+f.slice(1);$('spH').textContent='Welcome'+(f?', '+f:'')+'!';
   $('lbox').style.display='none';$('splash').className='on';var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(function(){$('lock').className='on out';document.body.classList.remove('locked');setTimeout(hideLock,520)},rm?500:2400)}
-function startApp(d){if(d)S=d;S.alerts=S.alerts||{};S.logs=S.logs||{};S.sched=S.sched||[];$('autoIn').checked=S.autoOn!==false;payFill();$('gDet').open=!S.hideGuide;all();tick();
+function startApp(d){if(d)S=d;S.alerts=S.alerts||{};S.logs=S.logs||{};S.sched=S.sched||[];$('autoIn').checked=S.autoOn!==false;payFill();$('gDet').open=!S.hideGuide;secUI();$('secM').textContent='';$('secP').value='';all();tick();
   if(!ticker)ticker=setInterval(function(){tick();render();pins();tomo();payUI();if(Date.now()-lastAct>IDLE_MS)lockUI(true)},1000)}
 function resetForms(){['eI','eO','eRn','eRt','eNn','eNt','nT','nD','pHd','hRn','hRt','hNn','hNt','tS','tH'].forEach(function(i){$(i).value=''});
   ['eM','tM','bkM','secM'].forEach(function(i){$(i).textContent=''});$('eB').value=20;$('eD').value=ymd(Date.now());document.activeElement&&document.activeElement.blur();
@@ -627,11 +634,23 @@ $('lGo').onclick=function(){var nm=$('lN').value.trim().replace(/\s+/g,' '),p1=$
   .then(function(c){localStorage.setItem(VK,JSON.stringify(V));localStorage.setItem(DK,c);okLogin(dek,nm,neu)})
   .catch(function(e){DEK=null;lerr(e==='b'?'Hindi na-set up ang biometrics. Try again.':'Hindi nagawa ang vault. Try again.')})};
 
-function secUI(){var v=vault(),on=!!(v&&v.cred);$('secBio').textContent=on?'I-reset ang biometrics':'I-enable ang biometrics';$('secBio').disabled=!on&&!bioOK}
-$('secBio').onclick=function(){var v=vault();if(!v)return;
-  if(!DEK||!DEK.extractable){$('secM').textContent='Para ma-reset, mag-login muna gamit ang passcode (🔑 sa login screen).';return}
-  bioNew('Shift Tracker user').then(function(c){return bioBind(DEK,v,c)}).then(function(){localStorage.setItem(VK,JSON.stringify(v));secUI();$('secM').textContent='Na-set up ang biometrics.'})
-  .catch(function(){$('secM').textContent='Hindi na-enable (kailangan ng HTTPS at fingerprint/Face sa phone).'})};
+function secUI(){var v=vault(),on=!!(v&&v.cred);
+  $('secSt').textContent=on?'✅ Biometrics: NAKA-ON':(bioOK?'⛔ Biometrics: NAKA-OFF (passcode lang ang pang-login)':'⛔ Walang biometrics sa device/browser na ito. Passcode lang ang pang-login.');
+  $('secBio').textContent=on?'I-register ulit':'I-on ang biometrics';$('secBio').style.display=bioOK?'':'none';
+  $('secOff').style.display=on?'':'none';$('secCtl').style.display=(on||bioOK)?'':'none'}
+function secMsg(m){$('secM').textContent=m}
+function secCheck(){var v=vault(),pw=$('secP').value;if(!v)return Promise.reject();
+  if(!pw){secMsg('Ilagay muna ang passcode.');return Promise.reject()}
+  if(!gate()){secMsg($('lE').textContent);return Promise.reject()}
+  secMsg('Chine-check ang passcode…');
+  return pb(pw+'\u0000'+nn(v.nm||S.me||''),ub(v.ks),v.it).then(function(k){return unwrap(v.wd,ub(v.wiv),k,true)})
+  .then(function(d){localStorage.removeItem('stF');localStorage.removeItem('stL');return {v:v,dek:d}},function(){bad();secMsg($('lE').textContent);throw 0})}
+function secDone(m){$('secP').value='';eyes();secUI();secMsg(m)}
+$('secBio').onclick=function(){secCheck().then(function(x){
+  return bioNew(S.me||'Shift Tracker user').then(function(c){return bioBind(x.dek,x.v,c)}).then(function(){localStorage.setItem(VK,JSON.stringify(x.v));secDone('✅ Na-register ang biometrics. Gagana na ito sa susunod na login.')})
+  .catch(function(){secUI();secMsg('Na-cancel o hindi na-register ang biometrics. Walang binago. Pindutin ulit para subukan.')})},function(){})};
+$('secOff').onclick=function(){secCheck().then(function(x){delete x.v.cred;delete x.v.bw;delete x.v.biv;localStorage.setItem(VK,JSON.stringify(x.v));
+  idb('del').catch(function(){}).then(function(){secDone('✅ Na-off ang biometrics. Passcode na lang ang pang-login.')})},function(){})};
 $('secWipe').onclick=function(){ask('BURAHIN LAHAT ng account, data at biometrics sa device na ito? Hindi na ito ma-recover kung walang backup.',function(){
   [VK,DK,KEY,'stF','stL'].forEach(function(k){localStorage.removeItem(k)});idb('del').catch(function(){}).then(function(){location.reload()})})};
 $('bLock').onclick=function(){lockUI(false)};
@@ -640,7 +659,7 @@ document.querySelectorAll('.eye').forEach(function(b){b.onclick=function(){var i
 var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>15000)lockUI(true)});
 
 if(!cs){$('lSetup').style.display='none';$('lLogin').style.display='none';$('lS').textContent='';lerr('Hindi supported ng browser na ito ang encryption. I-open sa HTTPS o sa updated na browser.')}
-var APPV='2026-12-12.12';$('lV').textContent=$('ver').textContent='Version '+APPV;
+var APPV='2026-12-12.14';$('lV').textContent=$('ver').textContent='Version '+APPV;
 if(cs)bioAvail().then(function(a){bioOK=a;secUI();showLock(true)})
 </script>
 </body>
