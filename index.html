@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'none'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://tl.wikipedia.org https://en.wikipedia.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shift Tracker</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#070a14">
@@ -40,7 +40,7 @@ summary{font-weight:bold;cursor:pointer}
 .tp{display:flex;gap:4px}.tp select{width:auto;flex:1;min-width:0;padding:8px 2px}
 .g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 
-body.locked>*:not(#lock){display:none!important}
+body.locked>*:not(#lock):not(#crop){display:none!important}
 #lock{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#142843,#1f3a5f 45%,#2f6fb5);overflow:auto}
 #lock.on{display:flex}#lock.out{opacity:0;transition:opacity .5s}
 .lbox{width:100%;max-width:380px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;animation:rise .6s ease both}
@@ -123,6 +123,66 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
 .ava{position:relative;width:88px;margin:0 auto 12px}
 .lbox .ava #lPicB{position:absolute;right:-9px;bottom:-7px;width:32px;height:32px;min-height:0;margin:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pri);border:3px solid var(--card);box-shadow:0 0 10px rgba(34,217,245,.6)}
 #lPicB svg{width:15px;height:15px;fill:none;stroke:#04121a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#calCard{background:#f4f4f1;color:#1d4f91;color-scheme:light;padding:10px;font-family:HudB,Arial Narrow,sans-serif}
+.cnav{display:flex;gap:6px;margin-bottom:8px}.cnav button{flex:1;background:#1d4f91;color:#fff;margin:0}.cnav button:disabled{opacity:.4}
+.chd{display:flex;text-align:center;color:#fff;background:#1d4f91;font-size:22px;font-weight:700;align-items:stretch}.chd span{flex:1;padding:4px 0;align-self:center}.chd b{flex:2;background:#c8393f;padding:4px 0;font-size:26px;text-transform:uppercase;letter-spacing:1px}
+.cgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-left:1px solid #1d4f91;margin-top:2px}
+.dw{background:#1d4f91;color:#fff;text-align:center;font-size:14px;font-weight:700;padding:3px 0;border:1px solid #f4f4f1}.dw.sun{background:#c8393f}
+.c{height:46px;display:flex;align-items:center;justify-content:center;border-right:1px solid #1d4f91;border-bottom:1px solid #1d4f91;position:relative}
+.n{position:relative;font-size:27px;font-weight:700;line-height:1;min-width:36px;padding:5px 2px;text-align:center;border-radius:8px}
+.n.sun{color:#c8393f}.n.out{opacity:.28}.n.hr{background:#c8393f;color:#fff}.n.hs{background:#ffb020;color:#1b1200}.n.hw{box-shadow:inset 0 0 0 2px #7a4fd0}.n.td{outline:3px solid #0aa84f;outline-offset:0}
+.n.sc::after{content:"";position:absolute;left:50%;bottom:0;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#0aa84f;border:1px solid #fff}
+.c.split{background:linear-gradient(to top left,transparent calc(50% - 1px),#1d4f91 50%,transparent calc(50% + 1px))}.c.split .n{position:absolute;font-size:16px;min-width:22px;padding:2px}.c.split .n:first-child{top:2px;left:2px}.c.split .n:last-child{bottom:2px;right:2px}
+.leg{display:flex;gap:12px;justify-content:center;font-size:13px;color:#333;margin-top:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}.lr{background:#c8393f}.ls{background:#ffb020}.ld{background:#0aa84f;border-radius:50%!important}
+.ht{text-align:center;color:#c8393f;font-size:18px;font-weight:700;margin:12px 0 4px}.ht.wk{font-size:14px}
+.hl{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:1px 6px;border-radius:5px}.hl b{color:#c8393f;white-space:nowrap}.hl.cur{background:#ffe9a8}
+.nt{font-size:13px;color:#555;text-align:center;margin-top:8px}
+.n[data-k],.c{cursor:pointer}.n.nm::before{content:"📝";position:absolute;right:-7px;top:-3px;font-size:11px}
+.nl{display:flex;gap:10px;width:100%;text-align:left;background:#fff;color:#1d4f91;border:1px solid #c9d3e3;box-shadow:none;text-transform:none;letter-spacing:0;font-size:15px;padding:8px 10px;margin:0 0 6px;min-height:0}
+.nl b{color:#c8393f;white-space:nowrap}.nl span{white-space:pre-wrap;overflow-wrap:anywhere}
+#dayNote{margin-top:8px;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid var(--acc);padding:4px 10px}#dayNote:empty{display:none}
+#nDlg{display:none;position:fixed;inset:0;background:rgba(3,5,12,.85);z-index:19;align-items:flex-start;justify-content:center;padding:60px 18px;overflow:auto}#nDlg.on{display:flex}
+#nDlg .card{width:100%;max-width:380px;margin:0}
+#nTx{width:100%;margin:10px 0;font:inherit;color:var(--tx);background:#080c18;border:1px solid var(--bd);border-radius:10px;padding:10px;resize:vertical}
+#nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:14;display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:8px 6px;background:#090d1c;border-bottom:1px solid var(--vio);border-radius:0 0 12px 12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+#navT{flex:1}
+#nav button{flex:none;width:46px;height:44px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;background:transparent;box-shadow:none;border:0}
+#nav svg{width:30px;height:30px;fill:none;stroke:var(--tx);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#botB svg{stroke:var(--pri)!important;filter:drop-shadow(0 0 5px rgba(34,217,245,.8))}
+.view{display:none}.view.on{display:block}
+.pgh{font-family:HudD,HudB,sans-serif;font-size:18px;letter-spacing:1px;text-transform:uppercase;color:var(--pri);margin:4px 0 12px}
+#drw{display:none;position:fixed;inset:0;z-index:30;background:rgba(3,5,12,.7)}#drw.on{display:block}
+.dp{width:min(290px,82vw);height:100%;overflow:auto;background:#0d1326;border-right:1px solid var(--pri);box-shadow:0 0 30px rgba(34,217,245,.35);padding:calc(16px + env(safe-area-inset-top,0px)) 12px 16px;animation:slide .2s ease-out}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:none}}
+.dh{display:flex;gap:10px;align-items:center;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--bd)}.dh img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none}.dh div{min-width:0;overflow-wrap:anywhere}
+.dp button{display:block;width:100%;text-align:left;margin:0 0 6px;background:transparent;color:var(--tx);box-shadow:none;border:0;border-left:4px solid transparent;border-radius:8px;font-size:17px;padding:13px 12px}
+.dp button.sel{background:rgba(34,217,245,.14);border-left-color:var(--pri);color:var(--pri)}
+.ava.pf{width:96px}.ava.pf .lg{width:96px;height:96px;border-radius:22%;overflow:hidden}.ava.pf img{width:100%;height:100%;object-fit:cover}
+.pen{position:absolute;right:-9px;bottom:-7px;width:32px;height:32px;min-height:0;margin:0;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pri);border:3px solid var(--card)}
+.pen svg{width:15px;height:15px;fill:none;stroke:#04121a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#pfName{font-family:HudD,sans-serif;font-size:19px;overflow-wrap:anywhere}#pfStat{display:inline-block;margin-top:8px;padding:2px 12px;border:1px solid var(--ok);color:var(--ok);border-radius:99px;font-size:14px}#pfStat:empty{display:none}
+#pfList{margin:8px 0 12px}#pfList dt{font-size:12px;color:var(--mu);text-transform:uppercase;letter-spacing:.8px}#pfList dd{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--bd);white-space:pre-wrap;overflow-wrap:anywhere}#pfList dd.no{color:var(--mu);opacity:.6}
+.fl{display:block;margin-top:10px;font-size:14px;color:var(--mu)}.fl input,.fl textarea,.fl .pw{display:block;width:100%;margin-top:4px}
+.fl .pw{position:relative}.fl textarea{font:inherit;color:var(--tx);background:#080c18;border:1px solid var(--bd);border-radius:10px;padding:10px}
+.ph{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd)}.ph b{color:var(--ok)}
+#bot{display:none;position:fixed;inset:0;z-index:31;background:rgba(3,5,12,.8);justify-content:center}#bot.on{display:flex}
+.bp{width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;background:#0b1022;border:1px solid var(--pri);padding:calc(10px + env(safe-area-inset-top,0px)) 10px calc(10px + env(safe-area-inset-bottom,0px))}
+.bh{display:flex;justify-content:space-between;gap:10px;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--bd)}.bh button{flex:none;width:44px;padding:8px 0;margin:0}
+#botL{position:relative;flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px 0}
+.m{white-space:pre-line;align-self:flex-start;max-width:88%;background:#18223f;border:1px solid var(--bd);border-radius:14px 14px 14px 4px;padding:9px 12px;line-height:1.45;overflow-wrap:anywhere;flex:none}.m.me{align-self:flex-end;background:var(--pri);color:#04121a;border-radius:14px 14px 4px 14px}
+.m a{display:inline-block;margin:8px 8px 0 0;padding:6px 14px;border:1px solid var(--pri);border-radius:8px;color:var(--pri);text-decoration:none;font-size:14px}
+.m button{display:block;margin:8px 0 0;width:auto;padding:6px 14px;min-height:0;font-size:14px}
+#botC{display:flex;gap:6px;overflow-x:auto;padding:6px 0;flex:none}#botC button{flex:none;width:auto;white-space:nowrap;text-transform:none;letter-spacing:0;background:#161f3b;color:var(--tx);border:1px solid var(--pri);box-shadow:none;border-radius:99px;padding:8px 14px;margin:0;font-size:14px}
+#botF{display:flex;gap:8px;margin:0}#botF input{flex:1;min-width:0;margin:0}#botF button{flex:none;width:auto;margin:0;padding:0 18px}
+@media (prefers-reduced-motion:reduce){.dp{animation:none}}
+.card{scroll-margin-top:calc(150px + env(safe-area-inset-top,0px))}
+#live{display:none;position:sticky;top:calc(70px + env(safe-area-inset-top,0px));z-index:13;justify-content:center;gap:8px;margin:0 0 12px;pointer-events:none}#live.on{display:flex;animation:drop .35s ease-out}
+@keyframes drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+#live button{pointer-events:auto;display:flex;align-items:center;flex:1 1 0;width:auto;min-width:0;margin:0;flex-direction:column;gap:0;padding:6px 8px;border:1px solid var(--ok);border-radius:18px;background:#0b1f22;box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 14px rgba(47,245,138,.35);color:var(--tx);text-transform:none;letter-spacing:0;line-height:1.2}
+#live #lvB{display:none;border-color:var(--acc);background:#221a12;box-shadow:0 8px 20px rgba(0,0,0,.6),0 0 14px rgba(255,176,32,.35)}#live #lvB.on{display:flex;animation:drop .35s ease-out}
+#live .lt{font-size:12px;color:var(--mu)}#live b{font-family:HudD,sans-serif;font-size:22px;color:var(--ok);font-variant-numeric:tabular-nums}#live #lvB b{color:var(--acc)}#live .lsub{font-size:12px;font-variant-numeric:tabular-nums}
+#live #lvW.bad,#live #lvB.bad{border-color:var(--bad);background:#2a0f1a}#live button.bad b{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){#live.on,#live #lvB.on{animation:none}}
+body.botopen #upd{display:none!important}
 </style>
 </head>
 <body class="locked">
@@ -149,6 +209,7 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
   <button id="lRestore" style="background:transparent;border:1px solid var(--bd);color:inherit">📂 May backup file? I-restore dito</button><input type="file" id="lFile" accept=".json,application/json" style="display:none"></div>
  <div class="err" id="lE"></div><div id="lSw" class="mu" style="text-align:center;margin-top:12px"></div><div class="mu" id="lV" style="text-align:center;font-size:11px;margin-top:6px"></div>
 </div>
+<div id="splash"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="rg" cx="60" cy="60" r="52"/><path class="ck" d="M38 62 L54 78 L84 44"/></svg><h2 id="spH"></h2><p>Binubuksan ang Shift Tracker…</p><div class="sbar"><i></i></div></div></div>
 <div id="crop" role="dialog" aria-modal="true" aria-label="I-crop ang picture"><div class="cbox">
  <div class="ttl" style="text-align:center">I-crop ang picture</div>
  <canvas id="cCv" width="512" height="512"></canvas>
@@ -157,7 +218,17 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
  <div class="row"><button type="button" id="cOk" class="b-in">I-save</button><button type="button" id="cNo">Cancel</button></div>
  <button type="button" id="cDef">Ibalik ang dating picture</button>
 </div></div>
-<div id="splash"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="rg" cx="60" cy="60" r="52"/><path class="ck" d="M38 62 L54 78 L84 44"/></svg><h2 id="spH"></h2><p>Binubuksan ang Shift Tracker…</p><div class="sbar"><i></i></div></div></div>
+<nav id="nav" aria-label="Navigation">
+  <button type="button" id="navB" aria-label="Buksan ang menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div id="navT"></div>
+  <button type="button" id="botB" aria-label="Magtanong sa Gabay Bot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M7 7h10a3 3 0 013 3v7a3 3 0 01-3 3H7a3 3 0 01-3-3v-7a3 3 0 013-3zM9 12.5v1M15 12.5v1M9 17h6M1.5 12v3M22.5 12v3"/></svg></button>
+</nav>
+<div id="live">
+  <button type="button" id="lvW"><span class="lt">⏱️ Nai-work</span><b id="lvWt">00:00:00</b><span class="lsub" id="lvWs"></span></button>
+  <button type="button" id="lvB"><span class="lt">☕ Break</span><b id="lvBt">20:00</b><span class="lsub" id="lvBs"></span></button>
+  </div>
+<main>
+<section class="view on" id="vHome">
 <div class="hd" style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;background:linear-gradient(135deg,#1f3a5f,#2f6fb5);color:#fff;padding:12px 14px;border-radius:14px">
   <div style="min-width:0;flex:1"><h1>Shift Tracker</h1><div class="sub" id="today" style="margin-bottom:0"></div><div id="who"></div></div>
   <div style="text-align:right;flex:0 0 150px"><div id="nowClock" style="font-size:26px;font-weight:bold;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:6px;color:#fff"></div><button id="bLock" class="b-sm" style="background:rgba(255,255,255,.2);margin-top:6px">🔒 I-lock</button><div id="net"></div></div>
@@ -171,7 +242,8 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
     2. Pindutin ang <b>TIME IN</b> pagdating (o hintayin ang auto Time In).<br>
     3. Sa break, pindutin ang <b>START BREAK</b>. Kusa itong matatapos sa 20 minuto.<br>
     4. Paglabas ng store, pindutin ang <b>TIME OUT</b>.<br>
-    5. Mag-<b>Backup</b> paminsan-minsan.
+    5. Mag-<b>Backup</b> paminsan-minsan sa <b>☰ → Settings</b>.<br>
+    6. Ang <b>Sahod</b> at <b>Profile</b> ay nasa <b>☰</b>. May tanong? Pindutin ang <b>🤖</b>.
   </div>
   <details style="margin-top:8px"><summary class="sm sm-gd">📖 Buong gabay</summary>
   <div style="font-size:14px;line-height:1.5;margin-top:8px">
@@ -182,7 +254,7 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
     <b>5. Break</b><br>Pindutin ang <b>START BREAK</b>. Kusang matatapos ang break pagkalipas ng 20 minuto. Pwede mo itong tapusin nang mas maaga sa <b>END BREAK</b>.<br><br>
     <b>6. Palitan ng shift</b><br>Ilagay ang pangalan at oras ng pinalitan mo at ng papalit sa'yo. Auto-save ito at pwedeng baguhin anytime.<br><br>
     <b>7. Pag-edit ng log</b><br>Pindutin ang <b>Edit</b> sa listahan ng mga nakaraang shift, o buksan ang <i>I-edit o dagdagan ang oras ng work</i> para magdagdag ng lumang araw.<br><br>
-    <b>8. Backup</b><br>Mag-download ng backup paminsan-minsan sa <i>Backup / Restore</i>. Naka-save lang ang data sa phone at browser na ito, kaya mawawala ito kapag nilinis ang browser data.<br><br>
+    <b>8. Backup</b><br>Mag-download ng backup paminsan-minsan sa <i>☰ → Settings → Backup / Restore</i>. Naka-save lang ang data sa phone at browser na ito, kaya mawawala ito kapag nilinis ang browser data.<br><br>
     <b>Tandaan:</b> kailangang bukas ang page para gumana ang auto Time In, alarm at auto-end ng break.
   </div>
 </details>
@@ -197,6 +269,7 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
   <div id="shiftTime" class="when"></div>
   <div id="remind" class="mu" style="margin-top:4px"></div>
   <div id="remNote" class="note info"></div>
+  <div id="dayNote"></div>
 </div>
 
 <div class="card" id="tCard" style="border-color:var(--acc)">
@@ -251,27 +324,13 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
   <div class="row" style="margin-top:8px"><button class="b-sm" id="bCBr" style="flex:1">I-cancel ang break (nagkamali ng pindot)</button></div>
 </div>
 
-<div class="card" id="payCard"><div style="display:flex;justify-content:space-between;align-items:center"><b>💰 Sahod (estimate)</b><button id="pEye" class="b-sm" style="background:transparent;font-size:20px;padding:0 8px;flex:0" aria-label="Ipakita o itago ang sahod">👁️</button></div>
-  <div class="mu" style="margin:2px 0 8px">McDonald's McKinley West, Taguig (NCR) • Base: <span id="pRate"></span></div>
-  <div class="g" style="margin-top:0"><div><div class="lbl">Ngayong shift</div><div class="big" style="font-size:24px" id="pLive">₱0.00</div></div>
-  <div><div class="lbl" id="pCl">Cutoff</div><div class="big" style="font-size:24px" id="pCut">₱0.00</div></div></div>
-  <div class="mu" id="pSch" style="text-align:center;margin-top:4px"></div>
-  <div class="lbl" style="margin-top:8px">Ngayong buwan (gross)</div><div class="big" style="font-size:24px" id="pMon">₱0.00</div>
-  <div id="pDed" class="mu" style="text-align:center;display:none"></div>
-  <details style="margin-top:8px"><summary class="sm sm-gd">⚙️ Settings at paano ito kino-compute</summary>
-   <div class="g">
-    <label class="mu"><input type="checkbox" id="pCust" style="width:auto"> Custom rate (₱/day)</label><input type="number" id="pDaily" min="0" step="0.01">
-    <div class="mu">OT after (hours)</div><input type="number" id="pOt" min="1" step="0.5">
-    <label class="mu"><input type="checkbox" id="pNd" style="width:auto"> Night differential</label><label class="mu"><input type="checkbox" id="pDedOn" style="width:auto"> Ipakita ang deductions</label>
-   </div>
-   <div class="mu" style="margin:10px 0 4px">Dagdag na holiday (naka-set na: Dec 8, 24, 31 = Special; Dec 25, 30 at Jan 1 = Regular)</div>
-   <div class="g" style="margin-top:0"><input type="date" id="pHd"><select id="pHt"><option value="r">Regular holiday</option><option value="s">Special non-working</option></select></div>
-   <div class="row" style="margin-top:6px"><button class="b-sm" id="pHa" style="flex:1">Add holiday</button></div><div class="mu" id="pHl" style="margin-top:6px"></div>
-   <div class="mu" style="margin-top:10px;font-size:12px;line-height:1.6"><b>Paano:</b> hourly = daily ÷ 8. Bayad ang 20-min break (kasama sa oras). Overtime pagkatapos ng 8 hours: +25% (rest day o holiday: +30%). Night diff: +10% sa bawat oras from 10PM–6AM. Rest day 130%, Special day 130%, Regular holiday 200%. Ang NCR minimum (non-agri) ay ₱755/day simula Sept 26, 2026 (₱695 bago niyan). Walang income tax ang minimum wage earners. Deductions (kung naka-on): SSS 5% ng salary credit, PhilHealth 2.5%, Pag-IBIG 2% (max ₱200). Ang cutoff ay 1–15 at 16–end of month (assumed). <b>Estimate lang ito; ang payslip ng store ang official.</b> Hindi public ang exact rate ng McKinley West, kaya ilagay sa "Custom rate" kung iba ang nasa contract mo.</div>
-  </details></div>
+<div class="card" id="calCard">
+  <div class="cnav"><button type="button" class="b-sm" id="calP" aria-label="Nakaraang buwan">◀</button><button type="button" class="b-sm" id="calT">Ngayong buwan</button><button type="button" class="b-sm" id="calN" aria-label="Susunod na buwan">▶</button></div>
+  <div id="cal"></div>
+</div>
 
 <div class="card"><b>Mga nakaraang shift</b>
-  <div class="wrap"><table><thead><tr><th>Date</th><th>In–Out</th><th>Break</th><th>Worked</th><th>Status</th><th>Sahod</th><th></th></tr></thead><tbody id="hist"></tbody></table></div>
+  <div class="wrap"><table><thead><tr><th>Date</th><th>In–Out</th><th>Break</th><th>Worked</th><th>Status</th><th></th></tr></thead><tbody id="hist"></tbody></table></div>
   <div id="otTot" style="margin-top:8px;font-weight:bold;color:var(--bad)"></div>
   <div class="mu" id="noHist">Wala pang log.</div>
 </div>
@@ -303,6 +362,63 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
   <div class="mu" style="margin-top:8px">Ready = 2 hrs bago shift, nasa store = 1 hr bago shift. Naka-save sa phone/browser na ito lang.</div>
 </details></div>
 
+</section>
+
+<section class="view" id="vProfile">
+  <div class="card" style="text-align:center">
+    <div class="ava pf"><div class="lg" id="pfAva"><img id="pfPic" alt="Profile picture"></div><button type="button" id="pfPicB" class="pen" aria-label="Palitan ang profile picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button></div>
+    <div id="pfName"></div><div class="mu" id="pfSub"></div><div id="pfStat"></div><div class="err" id="prM" role="status"></div>
+  </div>
+  <div class="card"><div class="ttl">🪪 Biodata</div><dl id="pfList"></dl>
+    <details id="pfDet"><summary class="sm sm-log">✏️ I-edit ang profile</summary>
+      <label class="fl">Status<input id="f_status" maxlength="60" placeholder="hal. Single, Working student"></label>
+      <label class="fl">Work position<input id="f_position" maxlength="60" placeholder="hal. Service Crew"></label>
+      <label class="fl">Industry<input id="f_industry" maxlength="60" placeholder="hal. Food service"></label>
+      <label class="fl">Company / Branch<input id="f_company" maxlength="80" placeholder="hal. McDonald's McKinley West"></label>
+      <label class="fl">Birthday<input type="date" id="f_bday"></label>
+      <label class="fl">Contact number<input type="tel" id="f_contact" maxlength="30"></label>
+      <label class="fl">Address<input id="f_address" maxlength="120" placeholder="hal. Taguig City"></label>
+      <label class="fl">Tungkol sa akin<textarea id="f_about" rows="3" maxlength="300"></textarea></label>
+      <div class="row" style="margin-top:10px"><button type="button" id="pfSave" class="b-in">I-save ang profile</button></div>
+    </details>
+    <div class="mu" style="margin-top:8px">Ang pangalan ay galing sa account mo. Naka-encrypt ang biodata sa phone mo.</div>
+  </div>
+</section>
+
+<section class="view" id="vPay">
+  <h2 class="pgh">💰 Sahod Estimate</h2>
+<div class="card" id="payCard"><div style="display:flex;justify-content:space-between;align-items:center"><b>💰 Sahod (estimate)</b><button id="pEye" class="b-sm" style="background:transparent;font-size:20px;padding:0 8px;flex:0" aria-label="Ipakita o itago ang sahod">👁️</button></div>
+  <div class="mu" style="margin:2px 0 8px">McDonald's McKinley West, Taguig (NCR) • Base: <span id="pRate"></span></div>
+  <div class="g" style="margin-top:0"><div><div class="lbl">Ngayong shift</div><div class="big" style="font-size:24px" id="pLive">₱0.00</div></div>
+  <div><div class="lbl" id="pCl">Cutoff</div><div class="big" style="font-size:24px" id="pCut">₱0.00</div></div></div>
+  <div class="mu" id="pSch" style="text-align:center;margin-top:4px"></div>
+  <div class="lbl" style="margin-top:8px">Ngayong buwan (gross)</div><div class="big" style="font-size:24px" id="pMon">₱0.00</div>
+  <div id="pDed" class="mu" style="text-align:center;display:none"></div>
+  <details style="margin-top:8px"><summary class="sm sm-gd">⚙️ Settings at paano ito kino-compute</summary>
+   <div class="g">
+    <label class="mu"><input type="checkbox" id="pCust" style="width:auto"> Custom rate (₱/day)</label><input type="number" id="pDaily" min="0" step="0.01">
+    <div class="mu">OT after (hours)</div><input type="number" id="pOt" min="1" step="0.5">
+    <label class="mu"><input type="checkbox" id="pNd" style="width:auto"> Night differential</label><label class="mu"><input type="checkbox" id="pDedOn" style="width:auto"> Ipakita ang deductions</label>
+   </div>
+   <div class="mu" style="margin:10px 0 4px">Dagdag na holiday (kasama na ang 2026–2027 na nasa calendar; magdagdag kung may bagong ideklara, hal. Eid 2027)</div>
+   <div class="g" style="margin-top:0"><input type="date" id="pHd"><select id="pHt"><option value="r">Regular holiday</option><option value="s">Special non-working</option></select></div>
+   <div class="row" style="margin-top:6px"><button class="b-sm" id="pHa" style="flex:1">Add holiday</button></div><div class="mu" id="pHl" style="margin-top:6px"></div>
+   <div class="mu" style="margin-top:10px;font-size:12px;line-height:1.6"><b>Paano:</b> hourly = daily ÷ 8. Bayad ang 20-min break (kasama sa oras). Overtime pagkatapos ng 8 hours: +25% (rest day o holiday: +30%). Night diff: +10% sa bawat oras from 10PM–6AM. Rest day 130%, Special day 130%, Regular holiday 200%. Ang NCR minimum (non-agri) ay ₱755/day simula Sept 26, 2026 (₱695 bago niyan). Walang income tax ang minimum wage earners. Deductions (kung naka-on): SSS 5% ng salary credit, PhilHealth 2.5%, Pag-IBIG 2% (max ₱200). Ang cutoff ay 1–15 at 16–end of month (assumed). <b>Estimate lang ito; ang payslip ng store ang official.</b> Hindi public ang exact rate ng McKinley West, kaya ilagay sa "Custom rate" kung iba ang nasa contract mo.</div>
+  </details></div>
+
+  <div class="card"><b>Sahod bawat shift</b><div id="pHist"></div></div>
+</section>
+
+<section class="view" id="vSettings">
+  <h2 class="pgh">⚙️ Settings</h2>
+  <div class="card"><details id="cpDet"><summary class="sm sm-gd">🔑 Palitan ang passcode</summary>
+    <label class="fl">Kasalukuyang passcode<span class="pw"><input id="cp0" type="password" autocomplete="current-password"><button type="button" class="eye" data-for="cp0" aria-label="Ipakita o itago">👁️</button></span></label>
+    <label class="fl">Bagong passcode (6+ characters)<span class="pw"><input id="cp1" type="password" autocomplete="new-password"><button type="button" class="eye" data-for="cp1" aria-label="Ipakita o itago">👁️</button></span></label>
+    <label class="fl">I-type ulit ang bago<span class="pw"><input id="cp2" type="password" autocomplete="new-password"><button type="button" class="eye" data-for="cp2" aria-label="Ipakita o itago">👁️</button></span></label>
+    <div class="row" style="margin-top:10px"><button type="button" id="cpB" class="b-in">Palitan ang passcode</button></div>
+    <div id="cpM" role="status" style="margin-top:8px;font-weight:700"></div>
+    <div class="mu" style="margin-top:6px">Kailangan ang kasalukuyang passcode. Kapag nakalimutan ito, hindi ito ma-reset dahil naka-encrypt ang data mo.</div>
+  </details></div>
 <div class="card"><details><summary class="sm sm-bk">💾 Backup / Restore</summary>
   <div class="mu" style="margin:8px 0">I-download ang lahat ng log at schedule bilang file, para hindi mawala kung nabura ang data ng browser. Gumagana kahit offline.</div>
   <div class="row"><button id="bExp">I-download ang backup</button><button id="bImp" class="b-br">Ibalik mula sa backup</button></div>
@@ -311,7 +427,7 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
 </details></div>
 
 <div class="card"><details><summary class="sm sm-lock">🔐 Seguridad</summary>
-  <div class="mu" style="margin:8px 0;line-height:1.6">• Kapag NAKA-ON ang biometrics: biometrics o passcode ang pang-login. Kapag NAKA-OFF: passcode lang.<br>• Naka-encrypt (AES-256) ang lahat ng log at schedule sa device mo.<br>• Auto-lock pag 5 min walang gamit o 15 seconds na naka-minimize.<br>• Naka-block ang pag-send ng data palabas ng page.<br>• Encrypted din ang backup file; kailangan ang passcode ng backup para ma-restore.</div>
+  <div class="mu" style="margin:8px 0;line-height:1.6">• Kapag NAKA-ON ang biometrics: biometrics o passcode ang pang-login. Kapag NAKA-OFF: passcode lang.<br>• Naka-encrypt (AES-256) ang lahat ng log at schedule sa device mo.<br>• Auto-lock pag 5 min walang gamit o 15 seconds na naka-minimize.<br>• Hindi ipinapadala palabas ang mga log, schedule, note at biodata. Kapag online, ang tanong lang sa Gabay Bot na wala sa app ang sagot ang ipinapadala sa Wikipedia.<br>• Encrypted din ang backup file; kailangan ang passcode ng backup para ma-restore.</div>
   <div id="secSt" class="note info" style="display:block;font-weight:700"></div>
   <div id="secCtl">
    <label class="mu" for="secP" style="display:block;margin:10px 0 4px">I-type ang passcode mo bago baguhin ang biometrics</label>
@@ -322,10 +438,33 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
   <div class="row" style="margin-top:14px"><button id="secWipe" class="b-out">Burahin lahat ng account at data</button></div>
 </details></div>
 
+</section>
+</main>
+
 <div id="upd" style="display:none;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;background:var(--pri);color:#fff;padding:10px 12px;border-radius:12px;align-items:center;gap:10px"><span style="flex:1">✨ May bagong update ang app.</span><button class="b-sm" id="updB" style="background:#fff;color:#1f3a5f">I-reload</button></div>
 <button type="button" id="toTop" aria-label="Bumalik sa itaas">▲</button>
 <footer style="text-align:center;color:var(--mu);font-size:12px;padding:10px 0 18px">© 2026 <b>FSumandar</b><br><span id="ver"></span></footer>
 
+<div id="nDlg" role="dialog" aria-modal="true" aria-labelledby="nHead"><div class="card">
+  <div class="ttl" id="nHead"></div><div class="mu" id="nInfo"></div>
+  <textarea id="nTx" rows="4" maxlength="300" placeholder="I-type ang note mo para sa araw na ito" aria-label="Note"></textarea>
+  <div class="row"><button type="button" id="nSave" class="b-in">I-save</button><button type="button" id="nCancel">Cancel</button></div>
+  <button type="button" id="nDel" class="b-out" style="width:100%;margin-top:8px">Burahin ang note</button>
+</div></div>
+<div id="drw"><aside class="dp" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="dh"><img id="dwPic" alt=""><div><b id="dwName"></b><div class="mu" id="dwSub"></div></div></div>
+  <button type="button" data-v="home">🏠 Home</button>
+  <button type="button" data-v="profile">👤 Profile</button>
+  <button type="button" data-v="pay">💰 Sahod Estimate</button>
+  <button type="button" data-v="settings">⚙️ Settings</button>
+  <button type="button" id="dwLock">🔒 I-lock</button>
+</aside></div>
+<div id="bot" role="dialog" aria-modal="true" aria-label="Gabay Bot"><div class="bp">
+  <div class="bh"><div><b>🤖 Gabay Bot</b><div class="mu" id="botS2"></div></div><button type="button" id="botX" aria-label="Isara">✕</button></div>
+  <div id="botL" role="log" aria-live="polite"></div>
+  <div id="botC"></div>
+  <form id="botF" autocomplete="off"><input id="botI" placeholder="Magtanong tungkol sa app…" maxlength="200" aria-label="Tanong"><button id="botS">Send</button></form>
+</div></div>
 <div id="dlg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;align-items:center;justify-content:center;padding:20px"><div class="card" style="max-width:340px;width:100%;margin:0"><div id="dMsg" style="font-weight:bold;margin-bottom:12px"></div><div class="row"><button id="dY" class="b-out">Oo</button><button id="dN">Hindi</button></div></div></div>
 <script>
 var BREAK_MS=20*60000, LEAD_READY=2, LEAD_STORE=1, KEY='shiftTrackerV1';
@@ -357,6 +496,8 @@ function render(){
   if(run){var lb0=(L.br||[])[(L.br||[]).length-1];
     if(lb0&&!lb0.e&&now-lb0.s>=BREAK_MS){lb0.e=lb0.s+BREAK_MS;lb0.auto=now;save();ping()}}
   $('today').textContent=new Date(now).toLocaleDateString([], {weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  cal();
+  var dn=(S.notes||{})[ymd(Date.now())];$('dayNote').textContent=dn?'📝 '+dn:'';
   $('who').textContent=S.me||(vault()||{}).nm||'';
   var tc=$('todayCard');if(sc){tc.classList.add('on')}else tc.classList.remove('on')
   var rn=$('remNote');rn.style.display='none';
@@ -395,18 +536,28 @@ function render(){
   $('bIn').disabled=!!L.inT;
   $('bOut').disabled=!run;$('bBrS').disabled=!run||inBr;$('bBrE').disabled=!run||!inBr;
   $('bCIn').disabled=!run;$('bCBr').disabled=!inBr;var lk=lastDone();$('bUndo').disabled=run||!lk||(now-S.logs[lk].outT>12*3600000);
+  liveUI(!!run,w,max,inBr,inBr?BREAK_MS-(now-lb.s):0);
 }
+/* Live timer sa ilalim ng navigation bar */
+function liveUI(run,w,max,inBr,bl){
+  $('live').classList.toggle('on',run);$('lvB').classList.toggle('on',run&&inBr);if(!run)return;
+  $('lvWt').textContent=clk(w);var over=max&&w>max;$('lvW').classList.toggle('bad',!!over);
+  $('lvWs').textContent=max?(over?'Overtime +'+clk(w-max):'Natitira '+clk(max-w)):'';
+  if(inBr){$('lvBt').textContent=(bl<0?'-':'')+mm(bl);$('lvB').classList.toggle('bad',bl<0);$('lvBs').textContent=bl<0?'Lampas na!':'natitira'}}
+function liveGo(id){nav('home');setTimeout(function(){$(id).closest('.card').scrollIntoView({behavior:'smooth',block:'start'})},60)}
+$('lvW').onclick=function(){liveGo('worked')};$('lvB').onclick=function(){liveGo('brClock')};
 function hist(){var ks=Object.keys(S.logs).filter(function(k){return S.logs[k].outT}).sort().reverse();
   $('noHist').style.display=ks.length?'none':'block';
   var tot=0;ks.forEach(function(x){var Q=S.logs[x];if(Q.otS&&Q.otE>Q.otS)tot+=Q.otE-Q.otS});$('otTot').textContent=tot?'Kabuuang overtime: '+hm(tot):'';
+  $('pHist').innerHTML=ks.length?ks.map(function(k){var L=S.logs[k];return '<div class="ph"><span>'+esc(k)+' • '+hm(L.outT-L.inT)+'</span><b>'+pm(peso(payOf(k,L,L.outT).pay,0))+'</b></div>'}).join(''):'<div class="mu">Wala pang log.</div>';
   $('hist').innerHTML=ks.map(function(k){var L=S.logs[k],sc=schedFor(k),b=breakMs(L,L.outT),w=L.outT-L.inT,st='—';
     if(sc&&!sc.rd){var d=w-sc.hrs*3600000;st=Math.abs(d)<60000?'OK':(d>0?'OT +'+hm(d):'Kulang '+hm(d))}
-    return '<tr><td>'+esc(k.slice(5))+'</td><td>'+tm(L.inT)+'–'+tm(L.outT)+'</td><td>'+Math.round(b/60000)+'m</td><td>'+hm(w)+'</td><td>'+st+'</td><td>'+pm(peso(payOf(k,L,L.outT).pay,0))+'</td><td style="white-space:nowrap"><button class="b-sm" data-ed="'+esc(k)+'">Edit</button> <button class="b-sm b-out" data-del="'+esc(k)+'">x</button></td></tr>'+hline(L)}).join('')}
+    return '<tr><td>'+esc(k.slice(5))+'</td><td>'+tm(L.inT)+'–'+tm(L.outT)+'</td><td>'+Math.round(b/60000)+'m</td><td>'+hm(w)+'</td><td>'+st+'</td><td style="white-space:nowrap"><button class="b-sm" data-ed="'+esc(k)+'">Edit</button> <button class="b-sm b-out" data-del="'+esc(k)+'">x</button></td></tr>'+hline(L)}).join('')}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function hp(o){if(!o||(!o.n&&!o.t))return '';return esc(o.n||'?')+(o.t?' ('+t12(parseInt(o.t)+parseInt(o.t.split(':')[1])/60)+')':'')}
 function hline(L){var a=hp(L.rep),b=hp(L.nxt),o=(L.otS&&L.otE&&L.otE>L.otS)?'Overtime: <b>'+tm(L.otS)+'–'+tm(L.otE)+' ('+hm(L.otE-L.otS)+')</b>':'';
   if(!a&&!b&&!o)return '';var p=[];if(a)p.push('Pinalitan ko: <b>'+a+'</b>');if(b)p.push('Papalit sa akin: <b>'+b+'</b>');if(o)p.push(o);
-  return '<tr><td colspan="7" class="mu">'+p.join(' &nbsp;•&nbsp; ')+'</td></tr>'}
+  return '<tr><td colspan="6" class="mu">'+p.join(' &nbsp;•&nbsp; ')+'</td></tr>'}
 function handObj(){var k=activeKey(),L=S.logs[k];if(L&&L.inT&&!L.outT)return L;
   var lk=lastDone();if(lk&&Date.now()-S.logs[lk].outT<=3*3600000)return S.logs[lk];
   S.pend=S.pend||{};return S.pend}
@@ -507,7 +658,49 @@ function all(){sch();hist();render();pins();fillHand();tomo();fillT();payUI()}
 function tick(){$('nowClock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit',hour12:true})}
 
 /* ===== SAHOD ===== */
-var HOL0={'2026-12-08':'s','2026-12-24':'s','2026-12-25':'r','2026-12-30':'r','2026-12-31':'s','2027-01-01':'r'};
+/* Pambansang holiday: 2026 (Proclamation 1006, 1189, 1264) at 2027 (Proclamation 1427). r = regular, s = special non-working, w = special working */
+var HOL={'2026':'01-01 r New Year\'s Day|02-17 s Chinese New Year|02-25 w EDSA People Power Anniversary|03-20 r Eid\'l Fitr|04-02 r Maundy Thursday|04-03 r Good Friday|04-04 s Black Saturday|04-09 r Araw ng Kagitingan|05-01 r Labor Day|05-27 r Eid\'l Adha|06-12 r Independence Day|08-21 s Ninoy Aquino Day|08-31 r National Heroes Day|11-01 s All Saints\' Day|11-02 s All Souls\' Day|11-30 r Bonifacio Day|12-08 s Immaculate Conception|12-24 s Christmas Eve|12-25 r Christmas Day|12-30 r Rizal Day|12-31 s New Year\'s Eve',
+'2027':'01-01 r New Year\'s Day|02-06 s Chinese New Year|02-25 w EDSA People Power Anniversary|03-25 r Maundy Thursday|03-26 r Good Friday|03-27 s Black Saturday|04-09 r Araw ng Kagitingan|05-01 r Labor Day|06-12 r Independence Day|08-21 s Ninoy Aquino Day|08-30 r National Heroes Day|11-01 s All Saints\' Day|11-02 s All Souls\' Day|11-30 r Bonifacio Day|12-08 s Immaculate Conception|12-24 s Christmas Eve|12-25 r Christmas Day|12-30 r Rizal Day|12-31 s New Year\'s Eve'};
+var HOL0={},HOLN={};Object.keys(HOL).forEach(function(y){HOL[y].split('|').forEach(function(x){var k=y+'-'+x.slice(0,5),t=x.charAt(6);HOLN[k]=[t,x.slice(8)];if(t!=='w')HOL0[k]=t})});
+
+/* ===== CALENDAR ===== */
+var calM='',calH='';
+function calCur(){return calM||ymd(Date.now()).slice(0,7)}
+function cal(){var cur=calCur(),y=+cur.slice(0,4),m=+cur.slice(5)-1,first=new Date(y,m,1).getDay(),N=new Date(y,m+1,0).getDate(),weeks=Math.ceil((first+N)/7),today=ymd(Date.now()),mine=(S.pay&&S.pay.hol)||{};
+  var MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function info(k){return mine[k]?[mine[k],HOLN[k]?HOLN[k][1]:'Dagdag mo']:HOLN[k]}
+  function num(i){var d=new Date(y,m,1-first+i,12),k=ymd(d.getTime()),out=d.getMonth()!==m,o=out?null:info(k),sc=out?null:schedFor(k);
+    var has=!out&&S.notes&&S.notes[k];
+    return '<span'+(out?'':' data-k="'+k+'" role="button" tabindex="0"')+' class="n'+(has?' nm':'')+(out?' out':'')+(d.getDay()===0?' sun':'')+(o?' h'+o[0]:'')+(k===today?' td':'')+(sc&&!sc.rd?' sc':'')+'"'+(o?' title="'+esc(o[1])+'"':'')+'>'+d.getDate()+'</span>'}
+  var out='<div class="chd"><span>'+p2(m+1)+'</span><b>'+MN[m]+'</b><span>'+y+'</span></div><div class="cgr">';
+  ['SUN','MON','TUE','WED','THU','FRI','SAT'].forEach(function(n,i){out+='<div class="dw'+(i?'':' sun')+'">'+n+'</div>'});
+  for(var i=0;i<Math.min(weeks,5)*7;i++)out+=(weeks===6&&i+7<first+N&&i>=28)?'<div class="c split">'+num(i)+num(i+7)+'</div>':'<div class="c">'+num(i)+'</div>';
+  out+='</div><div class="leg"><span><i class="lr"></i>Regular</span><span><i class="ls"></i>Special</span><span><i class="ld"></i>May sched ka</span><span>📝 May note</span></div><div class="nt">Pindutin ang araw para maglagay o mag-edit ng note.</div>';
+  var nk=Object.keys(S.notes||{}).filter(function(k){return k.slice(0,7)===cur}).sort();
+  if(nk.length)out+='<div class="ht">MGA NOTE</div>'+nk.map(function(k){return '<button type="button" class="nl" data-k="'+k+'"><b>'+(+k.slice(8))+'-'+MN[m].slice(0,3)+'</b><span>'+esc(S.notes[k])+'</span></button>'}).join('');
+  var keys={};Object.keys(HOLN).concat(Object.keys(mine)).forEach(function(k){if(k.slice(0,4)===String(y))keys[k]=1});keys=Object.keys(keys).sort();
+  function list(t,title){var L=keys.filter(function(k){return info(k)[0]===t});if(!L.length)return '';
+    return '<div class="ht'+(t==='w'?' wk':'')+'">'+title+'</div>'+L.map(function(k){var d=new Date(k+'T12:00:00');return '<div class="hl'+(k.slice(0,7)===cur?' cur':'')+'"><span>'+esc(info(k)[1])+'</span><b>'+d.getDate()+'-'+MN[d.getMonth()].slice(0,3)+'</b></div>'}).join('')}
+  out+=HOL[y]?list('r','REGULAR HOLIDAYS')+list('s','SPECIAL NON-WORKING HOLIDAYS')+list('w','SPECIAL WORKING DAY'):'<div class="ht">Wala pang listahan para sa '+y+'</div>';
+  if(y===2027)out+='<div class="nt">Eid\'l Fitr at Eid\'l Adha 2027: wala pa ang proklamasyon.</div>';
+  if(out!==calH){calH=out;$('cal').innerHTML=out}
+  $('calP').disabled=cur<='2026-01';$('calN').disabled=cur>='2027-12'}
+function calGo(n){var c=calCur(),d=new Date(+c.slice(0,4),+c.slice(5)-1+n,1,12);calM=ymd(d.getTime()).slice(0,7);cal()}
+var nKey='';
+function noteOpen(k){nKey=k;var d=new Date(k+'T12:00:00'),n=(S.notes&&S.notes[k])||'',mine=(S.pay&&S.pay.hol&&S.pay.hol[k]),sc=schedFor(k),i=[];
+  if(HOLN[k])i.push('🎌 '+HOLN[k][1]);else if(mine)i.push('🎌 Dagdag na holiday');
+  if(sc)i.push(sc.rd?'😎 Rest Day':'📌 '+sc.task);
+  $('nHead').textContent='📝 '+d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  $('nInfo').textContent=i.join(' • ');$('nTx').value=n;$('nDel').style.display=n?'':'none';$('nDlg').className='on';$('nTx').focus()}
+function noteClose(){$('nDlg').className='';$('nTx').value='';$('nInfo').textContent='';nKey=''}
+function noteSet(t){if(!nKey)return;S.notes=S.notes||{};if(t)S.notes[nKey]=t;else delete S.notes[nKey];save();noteClose();render()}
+function calTap(e){var t=e.target.closest('[data-k]');if(!t){var c=e.target.closest('.c');t=c&&c.querySelector('[data-k]')}if(t)noteOpen(t.getAttribute('data-k'))}
+$('cal').onclick=calTap;
+$('cal').onkeydown=function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('span[data-k]')){e.preventDefault();calTap(e)}};
+$('nSave').onclick=function(){noteSet($('nTx').value.trim())};$('nCancel').onclick=noteClose;
+$('nDel').onclick=function(){noteSet('')};
+$('calP').onclick=function(){calGo(-1)};$('calN').onclick=function(){calGo(1)};$('calT').onclick=function(){calM='';cal()};
+
 var payShow=false;function pm(t){return payShow?t:'₱•••'}
 function peso(n,d){d=d===undefined?2:d;return '₱'+(n||0).toLocaleString('en-PH',{minimumFractionDigits:d,maximumFractionDigits:d})}
 function rateFor(k){var P=S.pay||{};if(P.custom&&P.daily>0)return P.daily;return k<'2026-09-26'?695:755}
@@ -530,10 +723,171 @@ function payUI(){var now=Date.now(),P=S.pay||{},tk=ymd(now),k=activeKey(),L=S.lo
   var h=P.hol||{};$('pHl').innerHTML=Object.keys(h).sort().map(function(x){return esc(x)+' ('+(h[x]==='r'?'Regular':'Special')+') <button class="b-sm b-out" data-h="'+esc(x)+'">x</button>'}).join('<br>')}
 ['pCust','pDaily','pOt','pNd','pDedOn'].forEach(function(i){$(i).addEventListener('change',function(){var P=S.pay=S.pay||{};P.custom=$('pCust').checked;P.daily=parseFloat($('pDaily').value)||755;P.otH=parseFloat($('pOt').value)||8;P.nd=$('pNd').checked;P.ded=$('pDedOn').checked;save();hist();payUI()})});
 $('pEye').onclick=function(){payShow=!payShow;$('pEye').textContent=payShow?'🙈':'👁️';payUI();hist()};
-$('pHa').onclick=function(){var d=$('pHd').value;if(!d)return;var P=S.pay=S.pay||{};P.hol=P.hol||{};P.hol[d]=$('pHt').value;save();hist();payUI()};
-$('pHl').onclick=function(e){var k=e.target.getAttribute('data-h');if(k&&S.pay&&S.pay.hol){delete S.pay.hol[k];save();hist();payUI()}};
+$('pHa').onclick=function(){var d=$('pHd').value;if(!d)return;var P=S.pay=S.pay||{};P.hol=P.hol||{};P.hol[d]=$('pHt').value;save();hist();payUI();cal()};
+$('pHl').onclick=function(e){var k=e.target.getAttribute('data-h');if(k&&S.pay&&S.pay.hol){delete S.pay.hol[k];save();hist();payUI();cal()}};
 
 $('gSum').addEventListener('click',function(){S.hideGuide=$('gDet').open;save()});
+
+/* ===== MENU, PAGES, PROFILE ===== */
+var VIEWS={home:'vHome',profile:'vProfile',pay:'vPay',settings:'vSettings'},PF=['status','position','industry','company','bday','contact','address','about'],
+PL={status:'Status',position:'Position',industry:'Industry',company:'Company / Branch',bday:'Birthday',contact:'Contact',address:'Address',about:'Tungkol sa akin'};
+function curView(){var v=location.hash.slice(1);return VIEWS[v]?v:'home'}
+function hidePay(){if(!payShow)return;payShow=false;$('pEye').textContent='👁️';if(started){payUI();hist()}}
+function showView(){var v=curView();for(var k in VIEWS)$(VIEWS[k]).classList.toggle('on',k===v);
+  document.querySelectorAll('#drw [data-v]').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-v')===v)});
+  if(v!=='pay')hidePay();if(v!=='settings')cpClear();window.scrollTo(0,0);topUI()}
+function nav(v){drwClose();botClose();if(curView()===v)showView();else location.hash=v}
+window.addEventListener('hashchange',showView);
+function drwClose(){$('drw').className=''}
+$('navB').onclick=function(){faces();$('drw').className='on'};
+$('drw').onclick=function(e){if(e.target===this)return drwClose();var b=e.target.closest('button');if(!b)return;if(b.id==='dwLock'){drwClose();lockUI(false)}else nav(b.getAttribute('data-v'))};
+function faces(){var v=vault(),s=v&&typeof v.pic==='string'&&v.pic.indexOf('data:image/')===0?v.pic:DEFPIC,p=(S.prof)||{},n=S.me||(v&&v.nm)||'';
+  $('pfPic').src=$('dwPic').src=s;$('pfName').textContent=$('dwName').textContent=n;
+  $('pfSub').textContent=$('dwSub').textContent=[p.position,p.company].filter(Boolean).join(' • ');$('pfStat').textContent=p.status||''}
+function profShow(){var p=S.prof||{};$('pfList').innerHTML=PF.map(function(k){var v=p[k]||'';
+  if(k==='bday'&&v)v=new Date(v+'T12:00:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  return '<dt>'+PL[k]+'</dt><dd'+(v?'':' class="no"')+'>'+esc(v||'Wala pa')+'</dd>'}).join('');faces()}
+function profFill(){var p=S.prof||{};PF.forEach(function(k){$('f_'+k).value=p[k]||''});$('prM').textContent='';profShow()}
+$('pfSave').onclick=function(){var p={};PF.forEach(function(k){var v=$('f_'+k).value.trim();if(v)p[k]=v});S.prof=p;save();profShow();$('pfDet').open=false;document.activeElement.blur();window.scrollTo(0,0)};
+$('pfPicB').onclick=$('pfAva').onclick=pickPic;
+function cpClear(){['cp0','cp1','cp2'].forEach(function(i){$(i).value='';$(i).type='password'});$('cpM').textContent='';document.querySelectorAll('#vSettings .eye').forEach(function(b){$(b.getAttribute('data-for')).type='password';b.textContent='👁️'})}
+function appReset(){drwClose();botClose();$('botL').innerHTML='';if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  cpClear();PF.forEach(function(k){$('f_'+k).value=''});$('pfList').innerHTML='';$('pfDet').open=false;for(var k in VIEWS)$(VIEWS[k]).classList.toggle('on',k==='home')}
+$('cpB').onclick=function(){var v=vault(),o=$('cp0').value,a=$('cp1').value,b=$('cp2').value,say=function(m){$('cpM').textContent=m},btn=this;if(!v)return;
+  if(!o)return say('Ilagay ang kasalukuyang passcode.');if(a.length<6)return say('Dapat at least 6 characters ang bagong passcode.');
+  if(a!==b)return say('Hindi match ang dalawang bagong passcode.');if(a===o)return say('Kapareho ito ng dati. Gumamit ng bago.');
+  if(!gate())return say($('lE').textContent);say('Pinapalitan…');btn.disabled=true;var nm=nn(v.nm||S.me||'');
+  pb(o+'\u0000'+nm,ub(v.ks),v.it).then(function(k){return unwrap(v.wd,ub(v.wiv),k,true)}).then(function(dek){
+    localStorage.removeItem('stF');localStorage.removeItem('stL');var ks=rnd(16),wiv=rnd(12);
+    return pb(a+'\u0000'+nm,ks,v.it).then(function(kek){return wrap(dek,wiv,kek)}).then(function(w){var x=vault();x.ks=b64(ks);x.wiv=b64(wiv);x.wd=w;localStorage.setItem(VK,JSON.stringify(x));
+      cpClear();say('✅ Napalitan na ang passcode. Mag-download ng bagong backup, dahil ang lumang backup ay lumang passcode pa rin ang gamit.')}).catch(function(){say('Hindi napalitan. Subukan ulit.')})
+  },function(){bad();say($('lE').textContent)}).then(function(){btn.disabled=false},function(){btn.disabled=false})};
+
+/* ===== GABAY BOT (built-in, walang internet) ===== */
+var KB=[
+{q:'Paano mag-Time In at Time Out?',k:'timer|orasan|time in|time out|timein|timeout|pasok|uwi|clock|auto time|cancel time|undo',a:'Sa Home, pindutin ang TIME IN pagdating at TIME OUT paglabas ng store. Kung naka-check ang Auto Time In at bukas ang page, kusa itong magta-Time In sa oras ng shift. May "I-cancel ang Time In" at "Undo Time Out" kung nagkamali ka. Habang tumatakbo ang oras, makikita ang timer sa ilalim ng menu bar sa taas; pindutin ito para pumunta sa card.',go:'home'},
+{q:'Paano ang break?',k:'break|pahinga|20 min',a:'Sa Home, pindutin ang START BREAK. Kusa itong matatapos sa 20 minuto, o pindutin ang END BREAK. Kung nagkamali, gamitin ang "I-cancel ang break". Kailangang naka-time in ka.',go:'home'},
+{q:'Paano maglagay ng schedule?',k:'schedule|sched|iskedyul|rest day|rd|task|add',a:'Sa Home, buksan ang "Schedule ko" sa baba. Ilagay ang date, task, oras ng pasok, ilang oras, o piliin ang Rest Day, tapos Add. Lalabas ito sa "Naka-pin na sched" sa taas. Pindutin ang x para burahin.',go:'home'},
+{q:'Paano baguhin ang oras bukas?',k:'bukas|tomorrow|update oras|ready|nasa store|reminder|paalala',a:'Sa card na "Bukas", pindutin ang "I-update ang oras bukas". Ang paalala: Ready 2 oras bago ang shift, nasa store 1 oras bago. Bukas dapat ang app para gumana ang alarm.',go:'home'},
+{q:'Paano ang overtime?',k:'overtime|ot|lampas|sobra',a:'Kapag lumampas sa haba ng shift, kusang itatala ang sobrang oras pagka-Time Out. Makikita ang total sa "Mga nakaraang shift".',go:'home'},
+{q:'Paano ang calendar at holiday?',k:'calendar|kalendaryo|holiday|regular|special|eid|pasko',a:'Nasa Home ang calendar. Pula ang regular holiday, dilaw ang special, green na tuldok ang may sched. Gamitin ang ◀ ▶ para lumipat ng buwan (2026 hanggang 2027). Ang listahan ng holiday ay nasa ibaba ng calendar.',go:'home'},
+{q:'Paano maglagay ng note?',k:'note|notes|tala|sulat|memo',a:'Sa calendar, pindutin ang araw, i-type ang note, tapos I-save. Pindutin ulit para i-edit o burahin. Ang note ngayong araw ay lalabas din sa "Mission ngayon".',go:'home'},
+{q:'Paano ang palitan ng shift?',k:'palitan|swap|pinalitan|papalit|reliever',a:'Sa card na "Palitan ng shift", ilagay ang pangalan at oras ng pinalitan mo at ng papalit sa iyo. Auto-save ito.',go:'home'},
+{q:'Paano i-edit ang log?',k:'log|history|nakaraang|edit oras|mali ang oras|nakalimutan mag time',a:'Sa "Mga nakaraang shift", pindutin ang Edit. Pwede ring buksan ang "I-edit o dagdagan ang oras ng work" para magdagdag ng lumang araw.',go:'home'},
+{q:'Nasaan ang sahod estimate?',k:'sahod|salary|pay|sweldo|cutoff|rate|sss|philhealth|pag-ibig|deduction|kita',a:'Nasa ☰ → Sahod Estimate. Nakatago ang halaga; pindutin ang 👁️ para makita. Nasa "Settings at paano ito kino-compute" ang rate, OT, night differential, deductions at dagdag na holiday. Estimate lang ito, hindi opisyal na payslip.',go:'pay'},
+{q:'Paano i-edit ang profile?',k:'profile|biodata|position|industry|status|birthday|contact|address',a:'Pumunta sa ☰ → Profile, pindutin ang "I-edit ang profile", ilagay ang detalye, tapos I-save.',go:'profile'},
+{q:'Paano palitan ang picture?',k:'profile picture|picture|pic|photo|litrato|larawan|crop|avatar',a:'Pindutin ang ✏️ sa picture, sa Profile o sa log in screen. Pumili ng litrato, hilahin at i-zoom, tapos I-save.',go:'profile'},
+{q:'Paano mag-backup?',k:'backup|back up|restore|ibalik|lumipat ng phone|bagong phone|download',a:'☰ → Settings → Backup / Restore. "I-download ang backup" para mag-save ng file, at "Ibalik mula sa backup" para i-restore. Kailangan ang passcode ng backup. Gawin ito paminsan-minsan.',go:'settings'},
+{q:'Paano palitan ang passcode?',k:'passcode|password|reset|palitan passcode|pin',a:'☰ → Settings → Palitan ang passcode. Ilagay ang kasalukuyan at bagong passcode.',go:'settings'},
+{q:'Nakalimutan ko ang passcode',k:'nakalimutan passcode|nakalimutan ang passcode|nakalimutan ko ang passcode|forgot|limot',a:'Hindi ma-reset o mabawi ang passcode dahil naka-encrypt ang data. Kung naka-ON ang biometrics, makaka-login ka pa, pero kailangan pa rin ang lumang passcode para palitan ito. Kung wala na talaga, ang paraan ay gumawa ng bagong account sa log in screen (mabubura ang lumang data).'},
+{q:'Paano ang biometrics?',k:'biometrics|biometric|fingerprint|face|mukha|daliri',a:'☰ → Settings → Seguridad. I-type ang passcode, tapos "I-on" o "I-off ang biometrics". Kapag naka-off, passcode lang ang pang-login.',go:'settings'},
+{q:'Ligtas ba ang data ko?',k:'ligtas|safe|secure|seguridad|privacy|encrypt|data ko|lock',a:'Naka-encrypt sa phone mo ang logs, schedule, notes at biodata. Hindi ito ipinapadala kahit saan. Kapag online, ang tanong mo lang sa bot na wala sa app ang sagot ang ipinapadala sa Wikipedia. Auto-lock pag 5 minutong walang gamit o 15 segundong naka-minimize. Ang profile picture lang ang hindi naka-encrypt.',go:'settings'},
+{q:'Gumagana ba offline?',k:'offline|online|internet|data connection|wifi|update|version|reload|install|home screen',a:'Oo, gumagana offline pagkatapos itong ma-open nang isang beses online. Kapag may bagong version, may lalabas na "I-reload". Nasa footer ang version. Para ma-install, piliin ang "Add to Home screen" sa menu ng browser.'},
+{q:'Nasaan ang mga menu?',k:'menu|home|settings|navigation|tatlong linya|nasaan',a:'Pindutin ang ☰ sa kaliwang taas: Home, Profile, Sahod Estimate, Settings at I-lock.'},
+{q:'Paano burahin ang lahat?',k:'burahin|delete|wipe|alisin account|tanggalin account',a:'☰ → Settings → Seguridad → "Burahin lahat ng account at data". Hindi na ito maibabalik kung walang backup.',go:'settings'},
+{q:'Ano ang magagawa ng app?',k:'features|feature|magagawa|ano ang app|gabay|guide|paano gamitin|tulong|help',a:'Shift tracker ito: Time In/Out, break, overtime, schedule, palitan, calendar na may holiday at note, sahod estimate, profile, at backup. Magtanong tungkol sa alinman dito.'}];
+function botNorm(s){return ' '+s.toLowerCase().replace(/[^a-z0-9ñ\- ]+/g,' ').replace(/\s+/g,' ').trim()+' '}
+function botFind(t){var s=botNorm(t),best=null,top=0;KB.forEach(function(e){var sc=s===botNorm(e.q)?1000:0;e.k.split('|').forEach(function(w){
+  if(s.indexOf(' '+w+(w.length<4?' ':''))>=0)sc+=w.length+2});
+  if(e.q==='Nakalimutan ko ang passcode'&&/ (nakalimutan|nalimutan|limot|forgot)/.test(s)&&/ (passcode|password|pin)/.test(s))sc+=100;if(sc>top){top=sc;best=e}});return best}
+/* --- sagot mula sa sariling data (walang internet, walang ipinapadala) --- */
+var BM=['january','february','march','april','may','june','july','august','september','october','november','december'],
+BD={sunday:0,monday:1,tuesday:2,wednesday:3,thursday:4,friday:5,saturday:6,lunes:1,martes:2,miyerkules:3,huwebes:4,biyernes:5,sabado:6,linggo:0},
+BV=null,BALIAS={skd:'sched',sked:'sched',iskedyul:'sched',skedyul:'sched',brek:'break',holliday:'holiday',sweldo:'sahod',suweldo:'sahod',tmrw:'bukas',kelan:'kailan',pano:'paano',ilan:'ilang',nxt:'susunod',next:'susunod'};
+function botVocab(){if(BV)return BV;BV={};var w='ngayong kumusta kamusta salamat maglagay gumawa magdagdag posisyon trabaho christmas pasko yesterday tomorrow today anong susunod kailan sched schedule pasok duty shift task holiday overtime sahod magkano oras cutoff buwan linggo ngayon bukas kahapon natitira note break rest petsa pangalan position profile passcode backup paano saan nasaan biometrics calendar picture total uwi meron assign';
+  KB.forEach(function(e){w+=' '+e.k.replace(/[|\-]/g,' ')});w.split(' ').concat(BM,Object.keys(BD)).forEach(function(x){if(x)BV[x]=1});return BV}
+function near(a,b){if(Math.abs(a.length-b.length)>1)return false;var i=0;while(i<a.length&&a[i]===b[i])i++;
+  if(a.length===b.length)return a.slice(i+1)===b.slice(i+1)||(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2));
+  return a.length>b.length?a.slice(i+1)===b.slice(i):a.slice(i)===b.slice(i+1)}
+function botFix(t){var V=botVocab();return botNorm(t).trim().split(' ').map(function(x){if(BALIAS[x])return BALIAS[x];if(x.length<5||V[x])return x;
+  for(var v in V)if(v.length>=4&&v[0]===x[0]&&near(x,v))return v;return x}).join(' ')}
+function dk(n){var d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return ymd(d.getTime())}
+function dl(k){return new Date(k+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+(k===dk(0)?' (ngayon)':k===dk(1)?' (bukas)':'')}
+function botDate(s){if(/ (bukas|tomorrow) /.test(s))return dk(1);if(/ (kahapon|yesterday) /.test(s))return dk(-1);
+  var y=new Date().getFullYear(),m,d,i,M;
+  for(i=0;i<12;i++){M='('+BM[i]+'|'+BM[i].slice(0,3)+')';var a=s.match(new RegExp(' '+M+' (\\d{1,2}) ')),b=s.match(new RegExp(' (\\d{1,2}) (ng |of )?'+M+' '));
+    if(a||b){m=i;d=+(a?a[2]:b[1]);var yy=s.match(/ (202\d) /);if(yy)y=+yy[1];else if(m<new Date().getMonth()-5)y++;return y+'-'+p2(m+1)+'-'+p2(d)}}
+  if(/ (ngayong|this|sa) (linggo|week|buwan|month|cutoff) /.test(s))return null;
+  for(var w in BD)if(s.indexOf(' '+w+' ')>=0){var n=(BD[w]-new Date().getDay()+7)%7;return dk(n)}
+  if(/ (ngayon|today|ngayong araw) /.test(s))return dk(0);return null}
+function schLine(x){return dl(x.d)+': '+(x.rd?'Rest Day':x.task+' • '+t12(sh24(x.start))+' ('+x.hrs+' hrs)')}
+function upSched(){return S.sched.slice().sort(function(a,b){return a.d<b.d?-1:1}).filter(function(x){if(x.d>dk(0))return true;if(x.d<dk(0))return false;
+  var L=S.logs[x.d];if(x.rd)return true;if(L&&L.inT)return false;var e=new Date();e.setHours(0,0,0,0);return Date.now()<e.getTime()+(sh24(x.start)+x.hrs)*3600000})}
+function period(s){var n=new Date(),y=n.getFullYear(),m=n.getMonth(),pre=y+'-'+p2(m+1);
+  if(/ (linggo|week) /.test(s)){var b=-((n.getDay()+6)%7);return {a:dk(b),z:dk(b+6),l:'ngayong linggo'}}
+  if(/ (buwan|month) /.test(s))return {a:pre+'-01',z:pre+'-31',l:'ngayong buwan'};
+  if(/ (ngayon|today) /.test(s)&&!/ cutoff /.test(s)){var k=activeKey();return {a:k,z:k,l:'ngayong shift'}}
+  var f=n.getDate()<=15;return {a:pre+(f?'-01':'-16'),z:pre+(f?'-15':'-31'),l:'ngayong cutoff ('+(f?'1–15':'16–katapusan')+')'}}
+function totals(p){var w=0,o=0,c=0,now=Date.now();for(var k in S.logs){var L=S.logs[k];if(!L.inT||k<p.a||k>p.z)continue;var e=L.outT||now;c++;w+=e-L.inT;
+  var sc=schedFor(k);if(sc&&!sc.rd&&e-L.inT>sc.hrs*3600000)o+=e-L.inT-sc.hrs*3600000}return {w:w,o:o,c:c}}
+function holAt(k){var m=S.pay&&S.pay.hol&&S.pay.hol[k],h=HOLN[k];if(!m&&!h)return null;var t=m||h[0];return (h?h[1]:'Dagdag mo')+' ('+(t==='r'?'Regular holiday':t==='s'?'Special non-working':'Special working day')+')'}
+function botData(s){
+  if(/ (paano|how|saan|nasaan) /.test(s))return null;
+  var now=Date.now(),date=botDate(s),ask=/ (ngayong|kailan|susunod|ano|anong|may|meron|mga|ko|ba|oras) /.test(s);
+  if(/ (anong oras na|what time) /.test(s))return {a:'Ngayon ay '+tm(now)+'.'};
+  if(/ (anong petsa|anong date|anong araw ngayon|date today) /.test(s))return {a:'Ngayon ay '+new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})+'.'};
+  if(/ (sino ako|pangalan ko|position ko|posisyon ko|profile ko|trabaho ko) /.test(s)){var p=S.prof||{};return {a:'Ikaw si '+(S.me||'?')+(p.position?', '+p.position:'')+(p.company?' sa '+p.company:'')+'.',go:'profile'}}
+  if(/ (sahod|salary|kita|kinita) /.test(s)&&/ (magkano|ilang|total|ko) /.test(s))return {a:'Para pribado, hindi ko ipinapakita ang halaga dito. Buksan ang Sahod Estimate at pindutin ang 👁️.',go:'pay'};
+  if(/ break /.test(s)&&/ (natitira|ilang|na|total|oras) /.test(s)){var L=S.logs[activeKey()];if(!L||!L.inT||L.outT)return {a:'Wala kang shift na tumatakbo ngayon, kaya walang break na binibilang.'};
+    var lb=(L.br||[])[(L.br||[]).length-1],on=lb&&!lb.e,left=on?BREAK_MS-(now-lb.s):0;return {a:(on?(left>=0?'Naka-break ka. '+mm(left)+' pa ang natitira.':'Lampas ka na sa break ng '+hm(-left)+'.'):'Wala kang break ngayon.')+'\nTotal break: '+Math.round(breakMs(L,now)/60000)+' min.',go:'home'}}
+  if(/ (natitira|uwi|out ko|matagal pa|oras pa) /.test(s)){var k=activeKey(),R=S.logs[k],c=schedFor(k);
+    if(R&&R.inT&&!R.outT){if(!c||c.rd)return {a:'Naka-time in ka mula '+tm(R.inT)+', pero walang naka-set na haba ng shift.'};var rem=R.inT+c.hrs*3600000-now;
+      return {a:rem>0?hm(rem)+' pa ang natitira. Matatapos ang '+c.hrs+' hrs mo bandang '+tm(R.inT+c.hrs*3600000)+'.':'Lampas ka na sa shift ng '+hm(-rem)+'.',go:'home'}}
+    var t=schedFor(dk(0));if(t&&!t.rd)return {a:'Hindi ka pa naka-time in. Ayon sa sched ngayon, ang out mo ay '+t12(sh24(t.start)+t.hrs)+'.'};return {a:'Wala kang shift na tumatakbo ngayon.'}}
+  if(/ (holiday|pasko|christmas) /.test(s)){
+    if(/ (pasko|christmas) /.test(s))date=new Date().getFullYear()+'-12-25';
+    if(date)return {a:dl(date)+': '+(holAt(date)||'walang holiday sa listahan.'),go:'home'};
+    var out=[],mo=/ (buwan|month) /.test(s);for(var i=0;i<460&&out.length<(mo?31:3);i++){var d=dk(i);if(mo&&d.slice(0,7)!==dk(0).slice(0,7))break;if(holAt(d))out.push(dl(d)+': '+holAt(d))}
+    return {a:out.length?(mo?'Mga natitirang holiday ngayong buwan:\n':'Mga susunod na holiday:\n')+out.join('\n'):'Wala na akong nakikitang holiday sa listahan.',go:'home'}}
+  if(/ (note|notes|tala) /.test(s)&&!/ (maglagay|lagay|gumawa|edit|burahin) /.test(s)&&(date||ask)){var N=S.notes||{};
+    if(date)return {a:N[date]?'Note sa '+dl(date)+':\n'+N[date]:'Wala kang note sa '+dl(date)+'.',go:'home'};
+    var ks=Object.keys(N).filter(function(x){return x>=dk(0)}).sort().slice(0,5);return {a:ks.length?'Mga paparating na note:\n'+ks.map(function(x){return dl(x)+': '+N[x]}).join('\n'):'Wala kang paparating na note.',go:'home'}}
+  if(/ (ilang|total|hours) /.test(s)&&/ (oras|hours|overtime|ot|shift|araw|pasok) /.test(s)||/ (nai work|naiwork|oras ko ngayong) /.test(s)){var P=period(s),T=totals(P);
+    if(/ (overtime|ot) /.test(s))return {a:'Overtime '+P.l+': '+hm(T.o)+'.',go:'home'};
+    return {a:T.c?'Na-work mo '+P.l+': '+hm(T.w)+' sa '+T.c+' shift'+(T.o?'\nKasama ang overtime na '+hm(T.o):'')+'.':'Wala ka pang log '+P.l+'.',go:'home'}}
+  if(/ (sched|schedule|pasok|duty|shift|task|assign|assignment|rest day|rd|off) /.test(s)&&(date||ask)){
+    if(!S.sched.length)return {a:'Wala ka pang schedule. Ilagay ito sa "Schedule ko" sa Home.',go:'home'};
+    if(date){var x=S.sched.filter(function(y){return y.d===date});return {a:x.length?x.map(schLine).join('\n'):'Walang naka-set na sched sa '+dl(date)+'.',go:'home'}}
+    var U=upSched();if(/ (rest day|rd|off) /.test(s)){var r=U.filter(function(y){return y.rd})[0];return {a:r?'Susunod na rest day: '+dl(r.d)+'.':'Wala pang naka-set na rest day.'}}
+    if(/ (linggo|week) /.test(s)){var w=period(s),l=S.sched.filter(function(y){return y.d>=w.a&&y.d<=w.z}).sort(function(a,b){return a.d<b.d?-1:1});return {a:l.length?'Sched ngayong linggo:\n'+l.map(schLine).join('\n'):'Walang sched ngayong linggo.',go:'home'}}
+    var many=/ (mga|lahat) /.test(s),n=U.filter(function(y){return !y.rd}).slice(0,many?5:1);
+    return {a:n.length?(many?'Mga susunod mong sched:\n':'Susunod mong sched: ')+n.map(schLine).join('\n'):'Wala nang paparating na sched. Magdagdag sa "Schedule ko".',go:'home'}}
+  return null}
+/* --- online search (Wikipedia + Google). Ang tanong lang ang ipinapadala, kapag wala sa app ang sagot. --- */
+function webTopic(t){return t.replace(/[?!.]+$/,'').replace(/^\s*(search|hanapin|i-?search|google)\s+(mo\s+)?(ang\s+|si\s+)?/i,'')
+  .replace(/^\s*(sino|ano|who|what)\s+(ba\s+)?(si|ang|ay|is|are|was)?\s*(ang\s+|si\s+|a\s+|an\s+|the\s+)?/i,'').replace(/^\s*(ibig sabihin ng|kahulugan ng|define|meaning of)\s+/i,'').trim()||t.trim()}
+function webWanted(t){return /^\s*(search|hanapin|i-?search|google)\b/i.test(t)||(/^\s*(sino (si|ang)|ano si|who (is|was)|what is|ano ang ibig sabihin|define)\b/i.test(t)&&!/\b(ko|ako|app)\b/i.test(t))}
+function wiki(lang,q){var c=window.AbortController?new AbortController():null,tmr=setTimeout(function(){if(c)c.abort()},7000);
+  return fetch('https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=extracts%7Cinfo&exintro=1&explaintext=1&exsentences=3&inprop=url&gsrsearch='+encodeURIComponent(q),{signal:c?c.signal:undefined,credentials:'omit',referrerPolicy:'no-referrer'})
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){clearTimeout(tmr);var P=j.query&&j.query.pages;if(!P)return null;var x=P[Object.keys(P)[0]];
+    if(!x||!x.extract)return null;var all=(x.title+' '+x.extract).toLowerCase(),words=q.toLowerCase().split(/\s+/).filter(function(w){return w.length>3});
+    if(words.length&&!words.some(function(w){return all.indexOf(w)>=0}))return null;return x},function(e){clearTimeout(tmr);throw e})}
+function botLink(d,label,url){var a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';d.appendChild(a)}
+function botWeb(t){var q=webTopic(t).slice(0,150),en=/^\s*(who|what|define|meaning)\b/i.test(t),a=en?'en':'tl',b=en?'tl':'en',wait=botAdd('🔎 Naghahanap online…');
+  function done(msg,x){if(!wait.parentNode)return;wait.remove();var d=botAdd(msg);
+    if(x&&/^https:\/\//.test(x.fullurl||''))botLink(d,'Basahin sa Wikipedia ➜',x.fullurl);botLink(d,'Hanapin sa Google ➜','https://www.google.com/search?q='+encodeURIComponent(t))}
+  wiki(a,q).then(function(x){return x||wiki(b,q)}).then(function(x){
+    if(x)done('Pinakamalapit na nakita ko sa Wikipedia:\n\n'+x.title+'\n'+x.extract.slice(0,600),x);
+    else done('Wala akong nakitang sagot sa Wikipedia. Subukan sa Google.')}).catch(function(){
+    if(!wait.parentNode)return;wait.remove();botAdd('📴 Mukhang walang data o mahina ang signal, kaya hindi ako makapag-search. Sa app at sa data mo muna ako makakasagot.')})}
+function botNet(){$('botS2').textContent=navigator.onLine?'🟢 Online • may web search':'📴 Offline • app features lang'}
+window.addEventListener('online',botNet);window.addEventListener('offline',botNet);
+function botAdd(t,me,go){var d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;
+  if(go){var b=document.createElement('button');b.type='button';b.textContent='Buksan ➜';b.onclick=function(){nav(go)};d.appendChild(b)}
+  $('botL').appendChild(d);$('botL').scrollTop=me?$('botL').scrollHeight:d.offsetTop-8;return d}
+function botAsk(t){t=t.trim();if(!t)return;botAdd(t,true);var f=botNorm(t).trim(),r=null;try{f=botFix(t);r=botData(' '+f+' ')||botFind(f)}catch(x){r={a:'Nagka-error sa pagsagot. Subukang itanong sa ibang paraan.'}}
+  if(navigator.onLine&&webWanted(t)&&!botData(' '+f+' '))botWeb(t);
+  else if(r)botAdd(r.a,false,r.go);else if(/^(hi|hello|hey|kumusta|kamusta|good)\b/.test(f))botAdd('Hello! Ano ang gusto mong malaman?');
+  else if(/salamat|thank/.test(f))botAdd('Walang anuman! Ingat sa shift.');else if(navigator.onLine)botWeb(t);else botAdd('📴 Offline ka, kaya hindi ko masasagot iyan. Tungkol sa app at sa sarili mong data lang ang alam ko. Subukan:\n• Kailan next sched ko?\n• Ilang oras ako ngayong cutoff?\n• Kailan ang susunod na holiday?\n• May note ba ako bukas?')}
+function botClose(){$('bot').className='';document.body.classList.remove('botopen')}
+/* panatilihing nasa ibabaw ng keyboard ang input at Send */
+function botFit(){var v=window.visualViewport,o=$('bot');if(!v)return;o.style.top=v.offsetTop+'px';o.style.height=v.height+'px';o.style.bottom='auto';$('botL').scrollTop=$('botL').scrollHeight}
+if(window.visualViewport){visualViewport.addEventListener('resize',botFit);visualViewport.addEventListener('scroll',botFit)}
+['botS','botC'].forEach(function(i){$(i).addEventListener('mousedown',function(e){e.preventDefault()})});
+$('botB').onclick=function(){botNet();$('bot').className='on';document.body.classList.add('botopen');botFit();if(!$('botL').children.length)botAdd('Hi! Ako ang Gabay Bot. Kahit offline, masasagot ko ang tungkol sa app at sa sarili mong schedule, oras, notes at holiday. Kapag online, maghahanap din ako sa Wikipedia o Google para sa ibang tanong; ipapadala roon ang tanong mo, kaya huwag maglagay ng pribadong detalye. Hindi ako totoong AI.')};
+$('botX').onclick=botClose;$('bot').onclick=function(e){if(e.target===this)botClose()};
+['Kailan next sched ko?','Ilang oras ako ngayong cutoff?','Kailan ang susunod na holiday?','May note ba ako?'].concat(KB.map(function(e){return e.q})).forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){botAsk(q)};$('botC').appendChild(b)});
+$('botF').onsubmit=function(e){e.preventDefault();botAsk($('botI').value);$('botI').value=''};
 
 /* ===== SLIDE UP ===== */
 function topUI(){$('toTop').classList.toggle('show',window.scrollY>250)}
@@ -601,8 +955,8 @@ function cZoom(z){z=Math.min(4,Math.max(1,z));var n=cMin()*z,f=n/cS;cX=CS/2-(CS/
 function cClose(){$('crop').className='';cImg=null;cPts={};cDist=0}
 function pickPic(){$('lPicF').click()}
 $('lPicB').onclick=pickPic;$('lAva').onclick=pickPic;
-$('lPicF').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader(),no=function(){lerr('Hindi mabasa ang picture. Pumili ng JPG o PNG.')};
-  r.onerror=no;r.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){lerr('');cImg=im;cPts={};cDist=0;cS=cMin();$('cZm').value=1;cX=(CS-im.width*cS)/2;cY=(CS-im.height*cS)/2;$('crop').className='on';cDraw()};im.src=r.result};r.readAsDataURL(f)};
+$('lPicF').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader(),no=function(){var m='Hindi mabasa ang picture. Pumili ng JPG o PNG.';lerr(m);$('prM').textContent=m};
+  r.onerror=no;r.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){lerr('');$('prM').textContent='';cImg=im;cPts={};cDist=0;cS=cMin();$('cZm').value=1;cX=(CS-im.width*cS)/2;cY=(CS-im.height*cS)/2;$('crop').className='on';cDraw()};im.src=r.result};r.readAsDataURL(f)};
 $('cZm').oninput=function(){if(cImg)cZoom(+this.value)};
 function cGap(){var k=Object.keys(cPts);return k.length<2?0:Math.hypot(cPts[k[0]].x-cPts[k[1]].x,cPts[k[0]].y-cPts[k[1]].y)}
 $('cCv').onpointerdown=function(e){try{this.setPointerCapture(e.pointerId)}catch(x){}cPts[e.pointerId]={x:e.clientX,y:e.clientY};cDist=cGap()};
@@ -610,8 +964,8 @@ $('cCv').onpointermove=function(e){var p=cPts[e.pointerId];if(!p||!cImg)return;v
   if(Object.keys(cPts).length>1){var d=cGap();if(cDist)cZoom(+$('cZm').value*d/cDist);cDist=d}else{cX+=dx*k;cY+=dy*k;cDraw()}};
 $('cCv').onpointerup=$('cCv').onpointercancel=function(e){delete cPts[e.pointerId];cDist=cGap()};
 function setPic(s){var v=vault();
-  if(lView!=='register'&&v){if(s)v.pic=s;else delete v.pic;try{localStorage.setItem(VK,JSON.stringify(v))}catch(e){lerr('Puno na ang storage, hindi na-save ang picture.')}}else pendPic=s;
-  showPic(s);cClose()}
+  if((lView!=='register'||!document.body.classList.contains('locked'))&&v){if(s)v.pic=s;else delete v.pic;try{localStorage.setItem(VK,JSON.stringify(v))}catch(e){lerr('Puno na ang storage, hindi na-save ang picture.')}}else pendPic=s;
+  showPic(s);faces();cClose()}
 $('cOk').onclick=function(){if(!cImg)return;var o=document.createElement('canvas');o.width=o.height=256;o.getContext('2d').drawImage($('cCv'),0,0,256,256);setPic(o.toDataURL('image/jpeg',.85))};
 $('cNo').onclick=cClose;$('cDef').onclick=function(){setPic('')};
 
@@ -627,7 +981,7 @@ function lRender(){var v=vault(),reg=lView==='register';
   $('lSw').innerHTML=reg?'May account na? <button type="button" class="lnk" id="lBk">Log in</button>':(v?'Wala ka pang account? <button type="button" class="lnk" id="lRg">Register / Create Account</button>':'');
   var b=$('lBk');if(b)b.onclick=function(){lView='login';lerr('');lRender()};
   b=$('lRg');if(b)b.onclick=function(){lView='register';lerr('');lRender()}}
-function showLock(auto){eyes();cClose();if(payShow){payShow=false;$('pEye').textContent='👁️';if(started){payUI();hist()}}var v=vault();document.body.classList.add('locked');$('lock').className='on';$('lbox').style.display='';$('splash').className='';
+function showLock(auto){eyes();cClose();noteClose();appReset();if(payShow){payShow=false;$('pEye').textContent='👁️';if(started){payUI();hist()}}var v=vault();document.body.classList.add('locked');$('lock').className='on';$('lbox').style.display='';$('splash').className='';
   lView='login';lRender();
   var hb=!!(v&&v.cred&&bioOK);$('lBio').style.display=hb?'':'none';$('lBio').textContent='👆 Login gamit ang biometrics';$('lRec').open=!hb;$('secM').textContent='';$('secP').value='';
   $('lRecT').textContent=hb?'Backup option ito kung na-cancel mo ang biometrics o hindi ito gumana.':'Naka-off ang biometrics sa account na ito. Passcode ang gamitin.';
@@ -637,11 +991,11 @@ function lockUI(auto){if(!started||document.body.classList.contains('locked'))re
 function splash(name){var f=(name||'').trim().split(' ')[0];f=f.charAt(0).toUpperCase()+f.slice(1);$('spH').textContent='Welcome'+(f?', '+f:'')+'!';
   $('lbox').style.display='none';$('splash').className='on';var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(function(){$('lock').className='on out';document.body.classList.remove('locked');setTimeout(hideLock,520)},rm?500:2400)}
-function startApp(d){if(d)S=d;S.alerts=S.alerts||{};S.logs=S.logs||{};S.sched=S.sched||[];$('autoIn').checked=S.autoOn!==false;payFill();$('gDet').open=!S.hideGuide;secUI();$('secM').textContent='';$('secP').value='';all();tick();
+function startApp(d){if(d)S=d;S.alerts=S.alerts||{};S.logs=S.logs||{};S.sched=S.sched||[];$('autoIn').checked=S.autoOn!==false;payFill();$('gDet').open=!S.hideGuide;secUI();profFill();$('secM').textContent='';$('secP').value='';all();tick();
   if(!ticker)ticker=setInterval(function(){tick();render();pins();tomo();payUI();if(Date.now()-lastAct>IDLE_MS)lockUI(true)},1000)}
 function resetForms(){['eI','eO','eRn','eRt','eNn','eNt','nT','nD','pHd','hRn','hRt','hNn','hNt','tS','tH'].forEach(function(i){$(i).value=''});
   ['eM','tM','bkM','secM'].forEach(function(i){$(i).textContent=''});$('eB').value=20;$('eD').value=ymd(Date.now());document.activeElement&&document.activeElement.blur();
-  document.querySelectorAll('details').forEach(function(d){d.open=false});window.scrollTo(0,0)}
+  document.querySelectorAll('details').forEach(function(d){d.open=false});window.scrollTo(0,0);calM=''}
 function okLogin(dek,name,fresh,rec){localStorage.removeItem('stF');localStorage.removeItem('stL');DEK=dek;lastAct=Date.now();lerr('');['lP','lP1','lP2'].forEach(function(i){$(i).value=''});
   if(started){if(fresh){resetForms();startApp(fresh);splash(name)}else hideLock();return}
   function go(d){started=true;startApp(d);if(name&&!S.me){S.me=name.trim().replace(/\s+/g,' ');save()}splash(name||S.me);}
@@ -701,7 +1055,7 @@ document.querySelectorAll('.eye').forEach(function(b){b.onclick=function(){var i
 var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>15000)lockUI(true)});
 
 if(!cs){$('lSetup').style.display='none';$('lLogin').style.display='none';$('lS').textContent='';lerr('Hindi supported ng browser na ito ang encryption. I-open sa HTTPS o sa updated na browser.')}
-var APPV='2026-12-12.16';$('lV').textContent=$('ver').textContent='Version '+APPV;
+var APPV='2026-12-13.9';$('lV').textContent=$('ver').textContent='Version '+APPV;
 if(cs)bioAvail().then(function(a){bioOK=a;secUI();showLock(true)})
 </script>
 </body>
