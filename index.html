@@ -515,7 +515,7 @@ function lRender(){var v=vault(),reg=lView==='register';
   b=$('lRg');if(b)b.onclick=function(){lView='register';lerr('');lRender()}}
 function showLock(auto){eyes();if(payShow){payShow=false;$('pEye').textContent='👁️';if(started){payUI();hist()}}var v=vault();document.body.classList.add('locked');$('lock').className='on';$('lbox').style.display='';$('splash').className='';
   lView='login';lRender();
-  var hb=!!(v&&v.cred&&bioOK);$('lBio').style.display=hb?'':'none';$('lRec').open=!hb;
+  var hb=!!(v&&v.cred&&bioOK);$('lBio').style.display=hb?'':'none';$('lBio').textContent='👆 Login gamit ang biometrics';$('lRec').open=!hb;
   $('lBt').textContent=bioOK?'Fingerprint / Face unlock ang gagamitin sa login':'Walang biometrics dito (kailangan ng HTTPS at phone na may fingerprint/Face). Passcode muna ang gamitin.';
   $('lBc').disabled=true;$('lBc').checked=bioOK;lerr('');if(gate()&&auto&&hb&&!document.hidden)setTimeout(function(){bioLogin(true)},400)}
 function lockUI(auto){if(!started||document.body.classList.contains('locked'))return;$('lN').value='';showLock(auto===true)}
@@ -534,7 +534,7 @@ $('lPw').onclick=function(){if(!gate())return;var v=vault(),nm=v.nm||$('lN').val
   lerr('Chine-check…');pb(pw+'\u0000'+nn(nm),ub(v.ks),v.it).then(function(k){return unwrap(v.wd,ub(v.wiv),k,true)}).then(function(d){
     if(!v.nm){v.nm=nm.trim().replace(/\s+/g,' ');localStorage.setItem(VK,JSON.stringify(v))}okLogin(d,nm,null,true)}).catch(function(){bad()})};
 var bioTry=0;
-function passOpen(m){$('lRec').open=true;lerr(m);setTimeout(function(){try{(vault().nm?$('lP'):$('lN')).focus()}catch(e){}},60)}
+function passOpen(m){var b=$('lBio');b.style.display='';b.textContent='👆 Subukan ulit ang biometrics';$('lRec').open=true;lerr(m);$('lock').scrollTop=0}
 function bioLogin(auto){if(!gate())return;var v=vault();if(!v||!v.cred||!document.body.classList.contains('locked'))return;lerr('');
   bioChk(v.cred).then(function(){return idb('get')}).then(function(dk){return unwrap(v.bw,ub(v.biv),dk,false)}).then(function(d){bioTry=0;okLogin(d,null)})
   .catch(function(e){if(auto===true&&e&&/focus/i.test(e.message||'')&&bioTry<6&&document.body.classList.contains('locked')){bioTry++;setTimeout(function(){bioLogin(true)},700);return}
@@ -571,7 +571,7 @@ document.querySelectorAll('.eye').forEach(function(b){b.onclick=function(){var i
 var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>15000)lockUI(true)});
 
 if(!cs){$('lSetup').style.display='none';$('lLogin').style.display='none';$('lS').textContent='';lerr('Hindi supported ng browser na ito ang encryption. I-open sa HTTPS o sa updated na browser.')}
-var APPV='2026-12-12.7';$('lV').textContent='Version '+APPV;
+var APPV='2026-12-12.8';$('lV').textContent='Version '+APPV;
 if(cs)bioAvail().then(function(a){bioOK=a;secUI();showLock(true)})
 </script>
 </body>
