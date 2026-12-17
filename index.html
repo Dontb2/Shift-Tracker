@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://tl.wikipedia.org https://en.wikipedia.org; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src data:; connect-src 'self' https://tl.wikipedia.org https://en.wikipedia.org https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Shift Tracker</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#070a14">
@@ -172,6 +172,7 @@ input,select{background:#080c18}input:focus,select:focus{outline:0;border-color:
 .m a{display:inline-block;margin:8px 8px 0 0;padding:6px 14px;border:1px solid var(--pri);border-radius:8px;color:var(--pri);text-decoration:none;font-size:14px}
 .m button{display:block;margin:8px 0 0;width:auto;padding:6px 14px;min-height:0;font-size:14px}
 #botC{display:flex;gap:6px;overflow-x:auto;padding:6px 0;flex:none}#botC button{flex:none;width:auto;white-space:nowrap;text-transform:none;letter-spacing:0;background:#161f3b;color:var(--tx);border:1px solid var(--pri);box-shadow:none;border-radius:99px;padding:8px 14px;margin:0;font-size:14px}
+#aiD{flex:none;max-height:45%;overflow:auto;padding-top:6px}#aiD summary{cursor:pointer}#aiK{width:100%;margin-top:8px}
 #botF{display:flex;gap:8px;margin:0}#botF input{flex:1;min-width:0;margin:0}#botF button{flex:none;width:auto;margin:0;padding:0 18px}
 @media (prefers-reduced-motion:reduce){.dp{animation:none}}
 .card{scroll-margin-top:calc(150px + env(safe-area-inset-top,0px))}
@@ -427,7 +428,7 @@ body.botopen #upd{display:none!important}
 </details></div>
 
 <div class="card"><details><summary class="sm sm-lock">🔐 Seguridad</summary>
-  <div class="mu" style="margin:8px 0;line-height:1.6">• Kapag NAKA-ON ang biometrics: biometrics o passcode ang pang-login. Kapag NAKA-OFF: passcode lang.<br>• Naka-encrypt (AES-256) ang lahat ng log at schedule sa device mo.<br>• Naka-login ka pa rin kapag binuksan mo ulit sa loob ng 30 min. Lampas doon, login ulit. Pindutin ang I-lock kung ipapahiram mo ang phone.<br>• Hindi ipinapadala palabas ang mga log, schedule, note at biodata. Kapag online, ang tanong lang sa Gabay Bot na wala sa app ang sagot ang ipinapadala sa Wikipedia.<br>• Encrypted din ang backup file; kailangan ang passcode ng backup para ma-restore.</div>
+  <div class="mu" style="margin:8px 0;line-height:1.6">• Kapag NAKA-ON ang biometrics: biometrics o passcode ang pang-login. Kapag NAKA-OFF: passcode lang.<br>• Naka-encrypt (AES-256) ang lahat ng log at schedule sa device mo.<br>• Naka-login ka pa rin kapag binuksan mo ulit sa loob ng 30 min. Lampas doon, login ulit. Pindutin ang I-lock kung ipapahiram mo ang phone.<br>• Hindi ipinapadala palabas ang mga log, schedule, note at biodata. Kapag online, ang tanong lang sa Gabay Bot na wala sa app ang sagot ang ipinapadala sa Wikipedia, o sa Google Gemini kung naka-on ang AI.<br>• Encrypted din ang backup file; kailangan ang passcode ng backup para ma-restore.</div>
   <div id="secSt" class="note info" style="display:block;font-weight:700"></div>
   <div id="secCtl">
    <label class="mu" for="secP" style="display:block;margin:10px 0 4px">I-type ang passcode mo bago baguhin ang biometrics</label>
@@ -461,9 +462,14 @@ body.botopen #upd{display:none!important}
 </aside></div>
 <div id="bot" role="dialog" aria-modal="true" aria-label="Gabay Bot"><div class="bp">
   <div class="bh"><div><b>🤖 Gabay Bot</b><div class="mu" id="botS2"></div></div><button type="button" id="botX" aria-label="Isara">✕</button></div>
+  <details id="aiD"><summary class="mu" id="aiSum">⚙️ I-on ang AI</summary>
+    <div class="mu" style="font-size:13px;line-height:1.5;margin-top:6px">1. Buksan ang <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--pri)">Google AI Studio</a> at mag-sign in (18+ lang).<br>2. Pindutin ang <b>Create API key</b>, tapos i-copy.<br>3. I-paste dito at i-Save. Huwag i-share ang key sa iba.<br>⚠️ Sa libreng gamit, puwedeng basahin at gamitin ng Google ang mga tanong mo. Huwag maglagay ng pribadong detalye.</div>
+    <input id="aiK" type="password" autocomplete="off" placeholder="I-paste ang API key" aria-label="Gemini API key">
+    <div class="row" style="margin-top:6px"><button type="button" class="b-sm" id="aiS" style="flex:1">I-save</button><button type="button" class="b-sm" id="aiX" style="flex:1">Alisin ang key</button></div>
+    <div class="mu" id="aiM" role="status"></div></details>
   <div id="botL" role="log" aria-live="polite"></div>
   <div id="botC"></div>
-  <form id="botF" autocomplete="off"><input id="botI" placeholder="Magtanong tungkol sa app…" maxlength="200" aria-label="Tanong"><button id="botS">Send</button></form>
+  <form id="botF" autocomplete="off"><input id="botI" placeholder="Magtanong…" maxlength="500" aria-label="Tanong"><button id="botS">Send</button></form>
 </div></div>
 <div id="dlg" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;align-items:center;justify-content:center;padding:20px"><div class="card" style="max-width:340px;width:100%;margin:0"><div id="dMsg" style="font-weight:bold;margin-bottom:12px"></div><div class="row"><button id="dY" class="b-out">Oo</button><button id="dN">Hindi</button></div></div></div>
 <script>
@@ -761,7 +767,7 @@ function profFill(){var p=S.prof||{};PF.forEach(function(k){$('f_'+k).value=p[k]
 $('pfSave').onclick=function(){var p={};PF.forEach(function(k){var v=$('f_'+k).value.trim();if(v)p[k]=v});S.prof=p;save();profShow();$('pfDet').open=false;document.activeElement.blur();window.scrollTo(0,0)};
 $('pfPicB').onclick=$('pfAva').onclick=pickPic;
 function cpClear(){['cp0','cp1','cp2'].forEach(function(i){$(i).value='';$(i).type='password'});$('cpM').textContent='';document.querySelectorAll('#vSettings .eye').forEach(function(b){$(b.getAttribute('data-for')).type='password';b.textContent='👁️'})}
-function appReset(){drwClose();botClose();$('botL').innerHTML='';if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+function appReset(){drwClose();botClose();$('botL').innerHTML='';aiH=[];$('aiK').value='';$('aiM').textContent='';$('aiD').open=false;if(location.hash)history.replaceState(null,'',location.pathname+location.search);
   cpClear();PF.forEach(function(k){$('f_'+k).value=''});$('pfList').innerHTML='';$('pfDet').open=false;for(var k in VIEWS)$(VIEWS[k]).classList.toggle('on',k==='home')}
 $('cpB').onclick=function(){var v=vault(),o=$('cp0').value,a=$('cp1').value,b=$('cp2').value,say=function(m){$('cpM').textContent=m},btn=this;if(!v)return;
   if(!o)return say('Ilagay ang kasalukuyang passcode.');if(a.length<6)return say('Dapat at least 6 characters ang bagong passcode.');
@@ -791,7 +797,7 @@ var KB=[
 {q:'Paano palitan ang passcode?',k:'passcode|password|reset|palitan passcode|pin',a:'☰ → Settings → Palitan ang passcode. Ilagay ang kasalukuyan at bagong passcode.',go:'settings'},
 {q:'Nakalimutan ko ang passcode',k:'nakalimutan passcode|nakalimutan ang passcode|nakalimutan ko ang passcode|forgot|limot',a:'Hindi ma-reset o mabawi ang passcode dahil naka-encrypt ang data. Kung naka-ON ang biometrics, makaka-login ka pa, pero kailangan pa rin ang lumang passcode para palitan ito. Kung wala na talaga, ang paraan ay gumawa ng bagong account sa log in screen (mabubura ang lumang data).'},
 {q:'Paano ang biometrics?',k:'biometrics|biometric|fingerprint|face|mukha|daliri',a:'☰ → Settings → Seguridad. I-type ang passcode, tapos "I-on" o "I-off ang biometrics". Kapag naka-off, passcode lang ang pang-login.',go:'settings'},
-{q:'Ligtas ba ang data ko?',k:'ligtas|safe|secure|seguridad|privacy|encrypt|data ko|lock',a:'Naka-encrypt sa phone mo ang logs, schedule, notes at biodata. Hindi ito ipinapadala kahit saan. Kapag online, ang tanong mo lang sa bot na wala sa app ang sagot ang ipinapadala sa Wikipedia. Naka-login ka pa rin kapag binuksan mo ulit sa loob ng 30 minuto. Lampas doon, o kapag pinindot ang I-lock, login ulit. Ang profile picture lang ang hindi naka-encrypt.',go:'settings'},
+{q:'Ligtas ba ang data ko?',k:'ligtas|safe|secure|seguridad|privacy|encrypt|data ko|lock',a:'Naka-encrypt sa phone mo ang logs, schedule, notes at biodata. Hindi ito ipinapadala kahit saan. Kapag online, ang tanong mo sa bot na wala sa app ang sagot ang ipinapadala sa Wikipedia, o sa Google Gemini kung naka-on ang AI (kasama ang huling usapan sa AI). Naka-login ka pa rin kapag binuksan mo ulit sa loob ng 30 minuto. Lampas doon, o kapag pinindot ang I-lock, login ulit. Ang profile picture lang ang hindi naka-encrypt.',go:'settings'},
 {q:'Gumagana ba offline?',k:'offline|online|internet|data connection|wifi|update|version|reload|install|home screen',a:'Oo, gumagana offline pagkatapos itong ma-open nang isang beses online. Kapag may bagong version, may lalabas na "I-reload". Nasa footer ang version. Para ma-install, piliin ang "Add to Home screen" sa menu ng browser.'},
 {q:'Nasaan ang mga menu?',k:'menu|home|settings|navigation|tatlong linya|nasaan',a:'Pindutin ang ☰ sa kaliwang taas: Home, Profile, Sahod Estimate, Settings at I-lock.'},
 {q:'Paano burahin ang lahat?',k:'burahin|delete|wipe|alisin account|tanggalin account',a:'☰ → Settings → Seguridad → "Burahin lahat ng account at data". Hindi na ito maibabalik kung walang backup.',go:'settings'},
@@ -880,12 +886,35 @@ function botWeb(t){var q=webTopic(t).slice(0,150),en=/^\s*(who|what|define|meani
     if(x)done('Pinakamalapit na nakita ko sa Wikipedia:\n\n'+x.title+'\n'+x.extract.slice(0,600),x);
     else done('Wala akong nakitang sagot sa Wikipedia. Subukan sa Google.')}).catch(function(){
     if(!wait.parentNode)return;wait.remove();botAdd('📴 Mukhang walang data o mahina ang signal, kaya hindi ako makapag-search. Sa app at sa data mo muna ako makakasagot.')})}
-function botNet(){$('botS2').textContent=navigator.onLine?'🟢 Online • may web search':'📴 Offline • app features lang'}
+/* --- AI (Gemini). Ang key ay naka-encrypt kasama ng data. Ang tanong, huling usapan sa AI at gabay ng app lang ang ipinapadala. --- */
+var AI_MODELS=['gemini-3.1-flash-lite','gemini-3.5-flash-lite','gemini-3.5-flash','gemini-flash-latest'],aiH=[],aiBusy=false;
+function aiSys(){return 'Ikaw si Gabay Bot, AI assistant sa loob ng Shift Tracker app ng isang empleyado sa Pilipinas. Sumagot ka mismo nang direkta, sa wika ng nagtatanong (Tagalog, Taglish o English), maikli at malinaw, plain text na walang markdown. Huwag mong ituro sa Google o Wikipedia bilang pamalit sa sagot. Kung hindi ka sigurado o maaaring nagbago na ang impormasyon (balita, presyo, batas), sabihin iyon; huwag mag-imbento. Wala kang access sa data ng user. Petsa ngayon: '+new Date().toDateString()+'.\nTungkol sa app:\n'+KB.map(function(e){return e.q+' '+e.a}).join('\n')}
+function aiCall(msgs,i){var c=window.AbortController?new AbortController():null,tmr=setTimeout(function(){if(c)c.abort()},30000);
+  return fetch('https://generativelanguage.googleapis.com/v1beta/models/'+AI_MODELS[i]+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.aiKey},
+    body:JSON.stringify({systemInstruction:{parts:[{text:aiSys()}]},contents:msgs}),signal:c?c.signal:undefined,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'})
+  .then(function(r){clearTimeout(tmr);
+    if((r.status===404||r.status===429||r.status>=500)&&i+1<AI_MODELS.length)return aiCall(msgs,i+1);
+    return r.json().then(function(j){if(!r.ok)throw {st:r.status,m:(j.error&&j.error.message)||''};
+      var x=j.candidates&&j.candidates[0],t=x&&x.content&&(x.content.parts||[]).filter(function(p){return !p.thought}).map(function(p){return p.text||''}).join('').trim();
+      if(!t)throw {st:0};return t.replace(/\*\*/g,'').replace(/^#+\s*/gm,'').replace(/^\s*\* /gm,'• ')})},function(e){clearTimeout(tmr);throw e})}
+function botAI(t){if(aiBusy){botAdd('Sandali lang, sinasagot ko pa ang nauna.');return}aiBusy=true;
+  var wait=botAdd('🤖 Nag-iisip…'),q={role:'user',parts:[{text:t}]};
+  aiCall(aiH.concat([q]),0).then(function(a){aiBusy=false;if(!wait.parentNode)return;wait.remove();botAdd(a);aiH=aiH.concat([q,{role:'model',parts:[{text:a}]}]).slice(-8)},
+  function(e){aiBusy=false;if(!wait.parentNode)return;wait.remove();var st=e&&e.st;
+    botAdd(st===429?'⏳ Naubos muna ang libreng limit ng AI. Subukan ulit mamaya.':(st===401||st===403||(st===400&&/key/i.test(e.m)))?'🔑 Hindi tinanggap ang API key. Pindutin ang ⚙️ sa taas at i-paste ulit.':st===undefined?'📴 Hindi makakonekta sa AI. Check ang data o signal.':'Hindi nakasagot ang AI ngayon'+(st?' (error '+st+')':'')+'. Subukan ulit.')})}
+function aiUI(){var on=!!S.aiKey;$('aiSum').textContent=on?'⚙️ AI: naka-on':'⚙️ I-on ang AI';$('aiX').style.display=on?'':'none';botNet()}
+$('aiS').onclick=function(){var k=$('aiK').value.trim();if(k.length<20||/\s/.test(k)){$('aiM').textContent='Mukhang hindi buo ang key. I-copy ulit.';return}
+  S.aiKey=k;save();$('aiK').value='';$('aiM').textContent='';$('aiD').open=false;aiUI();botAdd('✅ Na-save ang key. Magtanong ka na!')};
+$('aiX').onclick=function(){delete S.aiKey;aiH=[];save();$('aiM').textContent='Naalis na ang key.';aiUI()};
+function botNet(){$('botS2').textContent=!navigator.onLine?'📴 Offline • app features lang':S.aiKey?'🟢 Online • AI (Gemini)':'🟢 Online • may web search'}
 window.addEventListener('online',botNet);window.addEventListener('offline',botNet);
 function botAdd(t,me,go){var d=document.createElement('div');d.className='m'+(me?' me':'');d.textContent=t;
   if(go){var b=document.createElement('button');b.type='button';b.textContent='Buksan ➜';b.onclick=function(){nav(go)};d.appendChild(b)}
   $('botL').appendChild(d);$('botL').scrollTop=me?$('botL').scrollHeight:d.offsetTop-8;return d}
 function botAsk(t){t=t.trim();if(!t)return;botAdd(t,true);var f=botNorm(t).trim(),r=null;try{f=botFix(t);r=botData(' '+f+' ')||botFind(f)}catch(x){r={a:'Nagka-error sa pagsagot. Subukang itanong sa ibang paraan.'}}
+  if(S.aiKey&&navigator.onLine){var mine=/ (ko|ako|akin|my|susunod|natitira|ngayong|bukas|kahapon|anong oras na|anong petsa) /.test(' '+f+' '),
+      d=mine?botData(' '+f+' '):null,exact=KB.filter(function(e){return botNorm(e.q)===botNorm(t)})[0];
+    if(exact)botAdd(exact.a,false,exact.go);else if(d)botAdd(d.a,false,d.go);else botAI(t);return}
   if(navigator.onLine&&webWanted(t)&&!botData(' '+f+' '))botWeb(t);
   else if(r)botAdd(r.a,false,r.go);else if(/^(hi|hello|hey|kumusta|kamusta|good)\b/.test(f))botAdd('Hello! Ano ang gusto mong malaman?');
   else if(/salamat|thank/.test(f))botAdd('Walang anuman! Ingat sa shift.');else if(navigator.onLine)botWeb(t);else botAdd('📴 Offline ka, kaya hindi ko masasagot iyan. Tungkol sa app at sa sarili mong data lang ang alam ko. Subukan:\n• Kailan next sched ko?\n• Ilang oras ako ngayong cutoff?\n• Kailan ang susunod na holiday?\n• May note ba ako bukas?')}
@@ -894,7 +923,7 @@ function botClose(){$('bot').className='';document.body.classList.remove('botope
 function botFit(){var v=window.visualViewport,o=$('bot');if(!v)return;o.style.top=v.offsetTop+'px';o.style.height=v.height+'px';o.style.bottom='auto';$('botL').scrollTop=$('botL').scrollHeight}
 if(window.visualViewport){visualViewport.addEventListener('resize',botFit);visualViewport.addEventListener('scroll',botFit)}
 ['botS','botC'].forEach(function(i){$(i).addEventListener('mousedown',function(e){e.preventDefault()})});
-$('botB').onclick=function(){botNet();$('bot').className='on';document.body.classList.add('botopen');botFit();if(!$('botL').children.length)botAdd('Hi! Ako ang Gabay Bot. Kahit offline, masasagot ko ang tungkol sa app at sa sarili mong schedule, oras, notes at holiday. Kapag online, maghahanap din ako sa Wikipedia o Google para sa ibang tanong; ipapadala roon ang tanong mo, kaya huwag maglagay ng pribadong detalye. Hindi ako totoong AI.')};
+$('botB').onclick=function(){aiUI();$('bot').className='on';document.body.classList.add('botopen');botFit();if(!$('botL').children.length)botAdd(S.aiKey?'Hi! Ako ang Gabay Bot. Magtanong ka ng kahit ano. Ang sched, oras at notes mo ay sinasagot ko mula sa phone mo; ang ibang tanong ay sinasagot ng AI (Gemini). Puwede akong magkamali, at huwag maglagay ng pribadong detalye.':'Hi! Ako ang Gabay Bot. Para masagot ko ang kahit anong tanong, pindutin ang ⚙️ I-on ang AI sa taas. Kahit wala iyon at offline, masasagot ko ang tungkol sa app at sa sarili mong schedule, oras, notes at holiday. Kapag online, maghahanap din ako sa Wikipedia o Google para sa ibang tanong; ipapadala roon ang tanong mo, kaya huwag maglagay ng pribadong detalye.')};
 $('botX').onclick=botClose;$('bot').onclick=function(e){if(e.target===this)botClose()};
 ['Kailan next sched ko?','Ilang oras ako ngayong cutoff?','Kailan ang susunod na holiday?','May note ba ako?'].concat(KB.map(function(e){return e.q})).forEach(function(q){var b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=function(){botAsk(q)};$('botC').appendChild(b)});
 $('botF').onsubmit=function(e){e.preventDefault();botAsk($('botI').value);$('botI').value=''};
@@ -1078,7 +1107,7 @@ var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.
 window.addEventListener('pagehide',function(){if(!document.hidden)sesTouch()});
 
 if(!cs){$('lSetup').style.display='none';$('lLogin').style.display='none';$('lS').textContent='';lerr('Hindi supported ng browser na ito ang encryption. I-open sa HTTPS o sa updated na browser.')}
-var APPV='2026-12-17.1';$('lV').textContent=$('ver').textContent='Version '+APPV;
+var APPV='2026-12-17.2';$('lV').textContent=$('ver').textContent='Version '+APPV;
 if(cs)bioAvail().then(function(a){bioOK=a;secUI();sesResume().then(function(ok){if(!ok)showLock(true)})})
 </script>
 </body>
