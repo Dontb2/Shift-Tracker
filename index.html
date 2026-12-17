@@ -249,13 +249,13 @@ body.botopen #upd{display:none!important}
   <div style="font-size:14px;line-height:1.5;margin-top:8px">
     <b>1. Schedule</b><br>Buksan ang <i>Schedule ko</i> para magdagdag o magbura ng araw (task, oras ng pasok, ilang oras, o Rest Day). Dito kinukuha ang lahat ng oras sa app.<br><br>
     <b>2. Card ng araw mo</b><br>Naka-green ang shift ngayong araw. Nakasulat dito ang oras ng pasok at kung kailan ka dapat Ready, Nasa store at Pasok. Ang card na <i>Bukas</i> sa taas ay para sa schedule ng susunod na araw, at pwede mo itong baguhin sa <i>I-update ang oras bukas</i>.<br><br>
-    <b>3. Time In / Time Out</b><br>Pindutin ang <b>TIME IN</b> pagdating mo. Kusa rin itong mag-Time In sa eksaktong oras ng pasok kung bukas ang page at naka-check ang Auto Time In. Pindutin ang <b>TIME OUT</b> paglabas ng store. May <i>I-cancel ang Time In</i> at <i>Undo Time Out</i> kung nagkamali ka.<br><br>
+    <b>3. Time In / Time Out</b><br>Pindutin ang <b>TIME IN</b> pagdating mo. Kusa rin itong mag-Time In sa oras ng pasok kung naka-check ang Auto Time In. Kung sarado ang app noon, hahabol ito pagbukas mo habang oras pa ng shift. Pindutin ang <b>TIME OUT</b> paglabas ng store. May <i>I-cancel ang Time In</i> at <i>Undo Time Out</i> kung nagkamali ka.<br><br>
     <b>4. Overtime</b><br>Kapag lumampas sa haba ng shift, kusang itatala ang sobrang oras at ilalagay sa log pagka-Time Out. Makikita ang total sa dulo ng <i>Mga nakaraang shift</i>.<br><br>
     <b>5. Break</b><br>Pindutin ang <b>START BREAK</b>. Kusang matatapos ang break pagkalipas ng 20 minuto. Pwede mo itong tapusin nang mas maaga sa <b>END BREAK</b>.<br><br>
     <b>6. Palitan ng shift</b><br>Ilagay ang pangalan at oras ng pinalitan mo at ng papalit sa'yo. Auto-save ito at pwedeng baguhin anytime.<br><br>
     <b>7. Pag-edit ng log</b><br>Pindutin ang <b>Edit</b> sa listahan ng mga nakaraang shift, o buksan ang <i>I-edit o dagdagan ang oras ng work</i> para magdagdag ng lumang araw.<br><br>
     <b>8. Backup</b><br>Mag-download ng backup paminsan-minsan sa <i>☰ → Settings → Backup / Restore</i>. Naka-save lang ang data sa phone at browser na ito, kaya mawawala ito kapag nilinis ang browser data.<br><br>
-    <b>Tandaan:</b> kailangang bukas ang page para gumana ang auto Time In, alarm at auto-end ng break.
+    <b>Tandaan:</b> kailangang bukas ang page para tumunog ang alarm. Ang auto Time In ay humahabol pagbukas mo habang oras pa ng shift.
   </div>
 </details>
   </details>
@@ -298,7 +298,7 @@ body.botopen #upd{display:none!important}
     <button class="b-out" id="bOut">TIME OUT</button>
   </div>
   <div class="mu" id="inAt" style="text-align:center;margin-top:8px"></div>
-  <label class="mu" style="display:block;text-align:center;margin-top:8px"><input type="checkbox" id="autoIn" style="width:auto"> Auto Time In pag dating ng oras ng shift (kailangang bukas ang page)</label>
+  <label class="mu" style="display:block;text-align:center;margin-top:8px"><input type="checkbox" id="autoIn" style="width:auto"> Auto Time In sa oras ng shift (hahabol pagbukas mo ng app)</label>
   <div class="row" style="margin-top:8px"><button class="b-sm" id="bCIn" style="flex:1">I-cancel ang Time In</button><button class="b-sm" id="bUndo" style="flex:1">Undo Time Out</button></div>
 </div>
 
@@ -427,7 +427,7 @@ body.botopen #upd{display:none!important}
 </details></div>
 
 <div class="card"><details><summary class="sm sm-lock">🔐 Seguridad</summary>
-  <div class="mu" style="margin:8px 0;line-height:1.6">• Kapag NAKA-ON ang biometrics: biometrics o passcode ang pang-login. Kapag NAKA-OFF: passcode lang.<br>• Naka-encrypt (AES-256) ang lahat ng log at schedule sa device mo.<br>• Auto-lock pag 5 min walang gamit o 15 seconds na naka-minimize.<br>• Hindi ipinapadala palabas ang mga log, schedule, note at biodata. Kapag online, ang tanong lang sa Gabay Bot na wala sa app ang sagot ang ipinapadala sa Wikipedia.<br>• Encrypted din ang backup file; kailangan ang passcode ng backup para ma-restore.</div>
+  <div class="mu" style="margin:8px 0;line-height:1.6">• Kapag NAKA-ON ang biometrics: biometrics o passcode ang pang-login. Kapag NAKA-OFF: passcode lang.<br>• Naka-encrypt (AES-256) ang lahat ng log at schedule sa device mo.<br>• Naka-login ka pa rin kapag binuksan mo ulit sa loob ng 30 min. Lampas doon, login ulit. Pindutin ang I-lock kung ipapahiram mo ang phone.<br>• Hindi ipinapadala palabas ang mga log, schedule, note at biodata. Kapag online, ang tanong lang sa Gabay Bot na wala sa app ang sagot ang ipinapadala sa Wikipedia.<br>• Encrypted din ang backup file; kailangan ang passcode ng backup para ma-restore.</div>
   <div id="secSt" class="note info" style="display:block;font-weight:700"></div>
   <div id="secCtl">
    <label class="mu" for="secP" style="display:block;margin:10px 0 4px">I-type ang passcode mo bago baguhin ang biometrics</label>
@@ -470,7 +470,7 @@ body.botopen #upd{display:none!important}
 var BREAK_MS=20*60000, LEAD_READY=2, LEAD_STORE=1, KEY='shiftTrackerV1';
 function blank(){return {sched:[],logs:{},alerts:{}}}
 var S=blank();
-var VK='stVault',DK='stData',IDLE_MS=5*60000,DEK=null,started=false,wq=Promise.resolve(),lastAct=Date.now(),ticker=null;
+var VK='stVault',DK='stData',IDLE_MS=30*60000,DEK=null,started=false,wq=Promise.resolve(),lastAct=Date.now(),ticker=null;
 function save(){if(!DEK)return;var j=JSON.stringify(S);wq=wq.then(function(){return enc(j)}).then(function(c){localStorage.setItem(DK,c)}).catch(function(){})}
 function $(i){return document.getElementById(i)}
 function p2(n){return (n<10?'0':'')+n}
@@ -487,12 +487,20 @@ function ping(msg){try{if(navigator.vibrate)navigator.vibrate([300,150,300,150,3
   try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(function(){o.stop()},500)}catch(e){}}
 function once(k,msg){if(!S.alerts[k]){S.alerts[k]=1;save();ping(msg)}}
 
+/* Auto Time In: kahit huli nang nabuksan ang app, humahabol habang oras pa ng shift. Ang oras na nire-record ay ang oras ng pasok. */
+function autoInNow(now){if(S.autoOn===false)return false;
+  var a=S.logs[activeKey()];if(a&&a.inT&&!a.outT)return false;
+  var y=new Date(now);y.setDate(y.getDate()-1);var days=[ymd(y),ymd(now)];
+  for(var i=0;i<days.length;i++){var d=days[i],sc=schedFor(d);
+    if(!sc||sc.rd||!sc.start||S.logs[d]||(S.auto&&S.auto[d]))continue;
+    var st=new Date(d+'T'+sc.start).getTime();if(!(now>=st&&now<st+sc.hrs*3600000))continue;
+    S.auto=S.auto||{};S.auto[d]=1;var pd=S.pend||{};S.logs[d]={inT:st,br:[],rep:pd.rep,nxt:pd.nxt};if(now-st>120000)S.logs[d].late=now;S.pend=null;save();ping();all();return true}
+  return false}
+function noAuto(k){S.auto=S.auto||{};S.auto[k]=1}
 function render(){
   var now=Date.now(),k=activeKey(),sc=schedFor(k),L=S.logs[k]||{},run=L.inT&&!L.outT;
   var tk=ymd(now),tsc=schedFor(tk);
-  if(S.autoOn!==false&&tsc&&!tsc.rd&&tsc.start&&k===tk&&!S.logs[tk]&&!(S.auto&&S.auto[tk])){
-    var sp=tsc.start.split(':'),st=new Date(now);st.setHours(+sp[0],+sp[1],0,0);var df=now-st.getTime();
-    if(df>=0&&df<=120000){S.auto=S.auto||{};S.auto[tk]=1;var pd=S.pend||{};S.logs[tk]={inT:st.getTime(),br:[],rep:pd.rep,nxt:pd.nxt};S.pend=null;save();ping();all();return}}
+  if(!run&&autoInNow(now))return;
   if(run){var lb0=(L.br||[])[(L.br||[]).length-1];
     if(lb0&&!lb0.e&&now-lb0.s>=BREAK_MS){lb0.e=lb0.s+BREAK_MS;lb0.auto=now;save();ping()}}
   $('today').textContent=new Date(now).toLocaleDateString([], {weekday:'long',month:'long',day:'numeric',year:'numeric'});
@@ -510,6 +518,8 @@ function render(){
     if(!run&&!L.outT){var st=new Date(now);st.setHours(Math.floor(sh),Math.round((sh%1)*60),0,0);var diff=st-now;
       if(diff>0&&diff<=LEAD_READY*3600000){rn.className='note info';rn.style.display='block';
         rn.textContent=diff>LEAD_STORE*3600000?'Maghanda na! Ready ka na dapat bago pa ang '+t12(sh-LEAD_STORE)+' sa store.':'Dapat nasa store ka na! Mag-time in pagdating.'}}}
+  if(run&&L.late&&now-L.late<15*60000){rn.className='note info';rn.style.display='block';
+    rn.textContent='✅ Na-auto Time In ka mula '+tm(L.inT)+' (oras ng pasok). Kung na-late ka, pindutin ang I-cancel ang Time In, tapos TIME IN.'}
   var w=0,bt=0,inBr=false;
   if(L.inT){bt=breakMs(L,L.outT||now);w=(L.outT||now)-L.inT;var lb=(L.br||[])[(L.br||[]).length-1];inBr=!!(lb&&!lb.e)}
   $('worked').textContent=clk(w);
@@ -581,12 +591,12 @@ $('dY').onclick=function(){$('dlg').style.display='none';var f=dlgFn;dlgFn=null;
 $('dN').onclick=function(){$('dlg').style.display='none';dlgFn=null};
 function lastDone(){var b=null;for(var k in S.logs){var L=S.logs[k];if(L.outT&&(!b||L.inT>S.logs[b].inT))b=k}return b}
 $('bOut').onclick=function(){ask('Mag-time out na?',function(){var k=activeKey(),L=S.logs[k],n=Date.now();var lb=(L.br||[])[(L.br||[]).length-1];if(lb&&!lb.e)lb.e=n;L.outT=n;if(L.otS&&n>L.otS)L.otE=n;else{delete L.otS;delete L.otE}save();all()})};
-$('bCIn').onclick=function(){ask('I-cancel ang Time In? Mabubura ang oras na nai-work sa shift na ito.',function(){delete S.logs[activeKey()];save();all()})};
+$('bCIn').onclick=function(){ask('I-cancel ang Time In? Mabubura ang oras na nai-work sa shift na ito.',function(){var k=activeKey();noAuto(k);delete S.logs[k];save();all()})};
 $('bUndo').onclick=function(){var k=lastDone();if(!k)return;ask('I-undo ang Time Out? Tuloy ulit ang timer ng shift.',function(){delete S.logs[k].outT;delete S.logs[k].otE;var L=S.logs[k];if(L.br&&L.br.length&&L.br[L.br.length-1].e&&L.br[L.br.length-1].e>Date.now())L.br.pop();save();all()})};
 $('bCBr').onclick=function(){ask('I-cancel ang kasalukuyang break? Mabubura ang break na ito.',function(){var L=S.logs[activeKey()];if(L&&L.br&&L.br.length&&!L.br[L.br.length-1].e){L.br.pop();save();render()}})};
 $('bBrS').onclick=function(){var L=S.logs[activeKey()];L.br.push({s:Date.now()});save();render()};
 $('bBrE').onclick=function(){var L=S.logs[activeKey()],lb=L.br[L.br.length-1];lb.e=Date.now();save();render()};
-$('hist').onclick=function(e){var k=e.target.getAttribute('data-del');if(k)ask('Burahin ang log ng '+k+'?',function(){delete S.logs[k];save();all()})};
+$('hist').onclick=function(e){var k=e.target.getAttribute('data-del');if(k)ask('Burahin ang log ng '+k+'?',function(){noAuto(k);delete S.logs[k];save();all()})};
 $('sch').onclick=function(e){var i=e.target.getAttribute('data-s');if(i!==null)ask('Burahin ang schedule na ito?',function(){S.sched.splice(+i,1);save();all()})};
 $('nAdd').onclick=function(){var d=$('nD').value;if(!d)return;var rd=$('nR').value==='1';
   S.sched=S.sched.filter(function(s){return s.d!==d});
@@ -649,7 +659,7 @@ $('bImp').onclick=function(){$('fImp').click()};
 $('fImp').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();
   r.onload=function(){var d;try{d=JSON.parse(r.result)}catch(e){}
     if(d&&d.st&&d.vault&&typeof d.data==='string'&&d.vault.wd&&d.vault.ks){ask('Papalitan ng backup ang account at data sa device na ito. Gamitin ang passcode ng backup. Tuloy?',function(){
-      localStorage.setItem(VK,JSON.stringify(d.vault));localStorage.setItem(DK,d.data);idb('del').catch(function(){}).then(function(){location.reload()})});return}
+      localStorage.setItem(VK,JSON.stringify(d.vault));localStorage.setItem(DK,d.data);sesEnd();idb('del').catch(function(){}).then(function(){location.reload()})});return}
     if(!d||!Array.isArray(d.sched)||!d.logs||typeof d.logs!=='object'){$('bkM').textContent='Hindi valid na backup file.';return}
     ask('Papalitan ng backup ang lahat ng kasalukuyang log at schedule. Tuloy?',function(){startApp(d);save();$('bkM').textContent='Na-restore ang lumang backup.'})};
   r.readAsText(f)};
@@ -759,13 +769,13 @@ $('cpB').onclick=function(){var v=vault(),o=$('cp0').value,a=$('cp1').value,b=$(
   if(!gate())return say($('lE').textContent);say('Pinapalitan…');btn.disabled=true;var nm=nn(v.nm||S.me||'');
   pb(o+'\u0000'+nm,ub(v.ks),v.it).then(function(k){return unwrap(v.wd,ub(v.wiv),k,true)}).then(function(dek){
     localStorage.removeItem('stF');localStorage.removeItem('stL');var ks=rnd(16),wiv=rnd(12);
-    return pb(a+'\u0000'+nm,ks,v.it).then(function(kek){return wrap(dek,wiv,kek)}).then(function(w){var x=vault();x.ks=b64(ks);x.wiv=b64(wiv);x.wd=w;localStorage.setItem(VK,JSON.stringify(x));
+    return pb(a+'\u0000'+nm,ks,v.it).then(function(kek){return wrap(dek,wiv,kek)}).then(function(w){var x=vault();x.ks=b64(ks);x.wiv=b64(wiv);x.wd=w;localStorage.setItem(VK,JSON.stringify(x));sesSave(dek);
       cpClear();say('✅ Napalitan na ang passcode. Mag-download ng bagong backup, dahil ang lumang backup ay lumang passcode pa rin ang gamit.')}).catch(function(){say('Hindi napalitan. Subukan ulit.')})
   },function(){bad();say($('lE').textContent)}).then(function(){btn.disabled=false},function(){btn.disabled=false})};
 
 /* ===== GABAY BOT (built-in, walang internet) ===== */
 var KB=[
-{q:'Paano mag-Time In at Time Out?',k:'timer|orasan|time in|time out|timein|timeout|pasok|uwi|clock|auto time|cancel time|undo',a:'Sa Home, pindutin ang TIME IN pagdating at TIME OUT paglabas ng store. Kung naka-check ang Auto Time In at bukas ang page, kusa itong magta-Time In sa oras ng shift. May "I-cancel ang Time In" at "Undo Time Out" kung nagkamali ka. Habang tumatakbo ang oras, makikita ang timer sa ilalim ng menu bar sa taas; pindutin ito para pumunta sa card.',go:'home'},
+{q:'Paano mag-Time In at Time Out?',k:'timer|orasan|time in|time out|timein|timeout|pasok|uwi|clock|auto time|cancel time|undo',a:'Sa Home, pindutin ang TIME IN pagdating at TIME OUT paglabas ng store. Kung naka-check ang Auto Time In, kusa itong magta-Time In sa oras ng shift. Kung sarado ang app noon, hahabol ito pagbukas mo habang oras pa ng shift. May "I-cancel ang Time In" at "Undo Time Out" kung nagkamali ka. Habang tumatakbo ang oras, makikita ang timer sa ilalim ng menu bar sa taas; pindutin ito para pumunta sa card.',go:'home'},
 {q:'Paano ang break?',k:'break|pahinga|20 min',a:'Sa Home, pindutin ang START BREAK. Kusa itong matatapos sa 20 minuto, o pindutin ang END BREAK. Kung nagkamali, gamitin ang "I-cancel ang break". Kailangang naka-time in ka.',go:'home'},
 {q:'Paano maglagay ng schedule?',k:'schedule|sched|iskedyul|rest day|rd|task|add',a:'Sa Home, buksan ang "Schedule ko" sa baba. Ilagay ang date, task, oras ng pasok, ilang oras, o piliin ang Rest Day, tapos Add. Lalabas ito sa "Naka-pin na sched" sa taas. Pindutin ang x para burahin.',go:'home'},
 {q:'Paano baguhin ang oras bukas?',k:'bukas|tomorrow|update oras|ready|nasa store|reminder|paalala',a:'Sa card na "Bukas", pindutin ang "I-update ang oras bukas". Ang paalala: Ready 2 oras bago ang shift, nasa store 1 oras bago. Bukas dapat ang app para gumana ang alarm.',go:'home'},
@@ -781,7 +791,7 @@ var KB=[
 {q:'Paano palitan ang passcode?',k:'passcode|password|reset|palitan passcode|pin',a:'☰ → Settings → Palitan ang passcode. Ilagay ang kasalukuyan at bagong passcode.',go:'settings'},
 {q:'Nakalimutan ko ang passcode',k:'nakalimutan passcode|nakalimutan ang passcode|nakalimutan ko ang passcode|forgot|limot',a:'Hindi ma-reset o mabawi ang passcode dahil naka-encrypt ang data. Kung naka-ON ang biometrics, makaka-login ka pa, pero kailangan pa rin ang lumang passcode para palitan ito. Kung wala na talaga, ang paraan ay gumawa ng bagong account sa log in screen (mabubura ang lumang data).'},
 {q:'Paano ang biometrics?',k:'biometrics|biometric|fingerprint|face|mukha|daliri',a:'☰ → Settings → Seguridad. I-type ang passcode, tapos "I-on" o "I-off ang biometrics". Kapag naka-off, passcode lang ang pang-login.',go:'settings'},
-{q:'Ligtas ba ang data ko?',k:'ligtas|safe|secure|seguridad|privacy|encrypt|data ko|lock',a:'Naka-encrypt sa phone mo ang logs, schedule, notes at biodata. Hindi ito ipinapadala kahit saan. Kapag online, ang tanong mo lang sa bot na wala sa app ang sagot ang ipinapadala sa Wikipedia. Auto-lock pag 5 minutong walang gamit o 15 segundong naka-minimize. Ang profile picture lang ang hindi naka-encrypt.',go:'settings'},
+{q:'Ligtas ba ang data ko?',k:'ligtas|safe|secure|seguridad|privacy|encrypt|data ko|lock',a:'Naka-encrypt sa phone mo ang logs, schedule, notes at biodata. Hindi ito ipinapadala kahit saan. Kapag online, ang tanong mo lang sa bot na wala sa app ang sagot ang ipinapadala sa Wikipedia. Naka-login ka pa rin kapag binuksan mo ulit sa loob ng 30 minuto. Lampas doon, o kapag pinindot ang I-lock, login ulit. Ang profile picture lang ang hindi naka-encrypt.',go:'settings'},
 {q:'Gumagana ba offline?',k:'offline|online|internet|data connection|wifi|update|version|reload|install|home screen',a:'Oo, gumagana offline pagkatapos itong ma-open nang isang beses online. Kapag may bagong version, may lalabas na "I-reload". Nasa footer ang version. Para ma-install, piliin ang "Add to Home screen" sa menu ng browser.'},
 {q:'Nasaan ang mga menu?',k:'menu|home|settings|navigation|tatlong linya|nasaan',a:'Pindutin ang ☰ sa kaliwang taas: Home, Profile, Sahod Estimate, Settings at I-lock.'},
 {q:'Paano burahin ang lahat?',k:'burahin|delete|wipe|alisin account|tanggalin account',a:'☰ → Settings → Seguridad → "Burahin lahat ng account at data". Hindi na ito maibabalik kung walang backup.',go:'settings'},
@@ -917,8 +927,8 @@ function dec(s){var p=s.split('.');return cs.decrypt({name:'AES-GCM',iv:ub(p[0])
 function wrap(k,iv,w){return cs.wrapKey('raw',k,w,{name:'AES-GCM',iv:iv}).then(b64)}
 function unwrap(wd,iv,w,ext){return cs.unwrapKey('raw',ub(wd),w,{name:'AES-GCM',iv:iv},{name:'AES-GCM',length:256},ext,['encrypt','decrypt'])}
 function vault(){try{return JSON.parse(localStorage.getItem(VK))}catch(e){return null}}
-function idb(m,v){return new Promise(function(res,rej){var q=indexedDB.open('stDev',1);q.onupgradeneeded=function(){q.result.createObjectStore('k')};q.onerror=function(){rej(q.error)};
-  q.onsuccess=function(){var t=q.result.transaction('k',m==='get'?'readonly':'readwrite'),s=t.objectStore('k'),r=m==='get'?s.get('dev'):m==='put'?s.put(v,'dev'):s.delete('dev');
+function idb(m,v,key){key=key||'dev';return new Promise(function(res,rej){var q=indexedDB.open('stDev',1);q.onupgradeneeded=function(){q.result.createObjectStore('k')};q.onerror=function(){rej(q.error)};
+  q.onsuccess=function(){var t=q.result.transaction('k',m==='get'?'readonly':'readwrite'),s=t.objectStore('k'),r=m==='get'?s.get(key):m==='put'?s.put(v,key):s.delete(key);
   t.oncomplete=function(){res(r.result)};t.onerror=function(){rej(t.error)}}})}
 function der2raw(d){d=new Uint8Array(d);var o=2;if(d[1]&128)o+=d[1]&127;var rl=d[o+1],r=d.slice(o+2,o+2+rl);o+=2+rl;var sl=d[o+1],s=d.slice(o+2,o+2+sl);
   function f(x){while(x.length>32&&x[0]===0)x=x.slice(1);var z=new Uint8Array(32);z.set(x,32-x.length);return z}var out=new Uint8Array(64);out.set(f(r),0);out.set(f(s),32);return out}
@@ -936,6 +946,17 @@ function bioChk(cr){var ch=rnd(32);return navigator.credentials.get({publicKey:{
 function bioBind(dek,V,cred){return cs.generateKey({name:'AES-GCM',length:256},false,['wrapKey','unwrapKey']).then(function(dk){var biv=rnd(12);V.biv=b64(biv);
   return idb('put',dk).then(function(){return wrap(dek,biv,dk)})}).then(function(bw){V.bw=bw;V.cred=cred})}
 
+/* Session: naka-login pa rin kapag binuksan ulit sa loob ng IDLE_MS. stA = huling oras na nasa screen ang app. */
+function sesTouch(){if(DEK&&started&&!document.body.classList.contains('locked'))localStorage.setItem('stA',Date.now())}
+function sesEnd(){localStorage.removeItem('stA');return idb('del',null,'ses').catch(function(){})}
+function sesSave(dek){var v=vault();if(!v)return;localStorage.setItem('stA',Date.now());
+  (dek.extractable?cs.exportKey('raw',dek).then(function(r){return cs.importKey('raw',r,{name:'AES-GCM'},false,['encrypt','decrypt'])}):Promise.resolve(dek))
+  .then(function(k){if(localStorage.getItem('stA'))return idb('put',{k:k,w:v.wd},'ses')}).catch(function(){})}
+function sesResume(){var v=vault(),t=+localStorage.getItem('stA');
+  if(!v||!t||Date.now()-t>=IDLE_MS)return sesEnd().then(function(){return false});
+  return idb('get',null,'ses').then(function(r){if(!r||r.w!==v.wd)throw 0;DEK=r.k;return dec(localStorage.getItem(DK))})
+  .then(function(d){started=true;lastAct=Date.now();appReset();startApp(d);hideLock();sesTouch();return true})
+  .catch(function(){DEK=null;return sesEnd().then(function(){return false})})}
 function lerr(m){$('lE').textContent=m||''}
 function lockWait(){var u=+localStorage.getItem('stL')||0;return Math.max(0,Math.ceil((u-Date.now())/1000))}
 function gate(){var w=lockWait();if(w){lerr('Naka-lock muna. Try again after '+w+' seconds.');return false}return true}
@@ -987,16 +1008,17 @@ function showLock(auto){eyes();cClose();noteClose();appReset();if(payShow){paySh
   $('lRecT').textContent=hb?'Backup option ito kung na-cancel mo ang biometrics o hindi ito gumana.':'Naka-off ang biometrics sa account na ito. Passcode ang gamitin.';
   $('lBt').textContent=bioOK?'Fingerprint / Face unlock ang gagamitin sa login':'Walang biometrics dito (kailangan ng HTTPS at phone na may fingerprint/Face). Passcode muna ang gamitin.';
   $('lBc').disabled=true;$('lBc').checked=bioOK;lerr('');if(gate()&&auto&&hb&&!document.hidden)setTimeout(function(){bioLogin(true)},400)}
-function lockUI(auto){if(!started||document.body.classList.contains('locked'))return;$('lN').value='';showLock(auto===true)}
+function lockUI(auto){if(!started||document.body.classList.contains('locked'))return;sesEnd();$('lN').value='';showLock(auto===true)}
 function splash(name){var f=(name||'').trim().split(' ')[0];f=f.charAt(0).toUpperCase()+f.slice(1);$('spH').textContent='Welcome'+(f?', '+f:'')+'!';
   $('lbox').style.display='none';$('splash').className='on';var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
   setTimeout(function(){$('lock').className='on out';document.body.classList.remove('locked');setTimeout(hideLock,520)},rm?500:2400)}
 function startApp(d){if(d)S=d;S.alerts=S.alerts||{};S.logs=S.logs||{};S.sched=S.sched||[];$('autoIn').checked=S.autoOn!==false;payFill();$('gDet').open=!S.hideGuide;secUI();profFill();$('secM').textContent='';$('secP').value='';all();tick();
-  if(!ticker)ticker=setInterval(function(){tick();render();pins();tomo();payUI();if(Date.now()-lastAct>IDLE_MS)lockUI(true)},1000)}
+  if(!ticker)ticker=setInterval(function(){tick();render();pins();tomo();payUI();if(Date.now()-lastAct>IDLE_MS)lockUI(true);else if(!document.hidden)sesTouch()},1000)}
 function resetForms(){['eI','eO','eRn','eRt','eNn','eNt','nT','nD','pHd','hRn','hRt','hNn','hNt','tS','tH'].forEach(function(i){$(i).value=''});
   ['eM','tM','bkM','secM'].forEach(function(i){$(i).textContent=''});$('eB').value=20;$('eD').value=ymd(Date.now());document.activeElement&&document.activeElement.blur();
   document.querySelectorAll('details').forEach(function(d){d.open=false});window.scrollTo(0,0);calM=''}
 function okLogin(dek,name,fresh,rec){localStorage.removeItem('stF');localStorage.removeItem('stL');DEK=dek;lastAct=Date.now();lerr('');['lP','lP1','lP2'].forEach(function(i){$(i).value=''});
+  sesSave(dek);
   if(started){if(fresh){resetForms();startApp(fresh);splash(name)}else hideLock();return}
   function go(d){started=true;startApp(d);if(name&&!S.me){S.me=name.trim().replace(/\s+/g,' ');save()}splash(name||S.me);}
   if(fresh)return go(fresh);
@@ -1015,7 +1037,7 @@ $('lBio').onclick=function(){bioLogin(false)};
 $('lGoReg').onclick=function(){lView='register';lerr('');lRender()};
 $('lRestore').onclick=function(){$('lFile').click()};
 $('lFile').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){var d;try{d=JSON.parse(r.result)}catch(e){}
-  if(d&&d.st&&d.vault&&typeof d.data==='string'&&d.vault.wd&&d.vault.ks){localStorage.setItem(VK,JSON.stringify(d.vault));localStorage.setItem(DK,d.data);idb('del').catch(function(){}).then(function(){location.reload()})}
+  if(d&&d.st&&d.vault&&typeof d.data==='string'&&d.vault.wd&&d.vault.ks){localStorage.setItem(VK,JSON.stringify(d.vault));localStorage.setItem(DK,d.data);sesEnd();idb('del').catch(function(){}).then(function(){location.reload()})}
   else lerr('Hindi valid ang backup file. (Lumang backup? Mag-register muna, tapos i-restore sa loob ng app.)')};r.readAsText(f)};
 $('lGo').onclick=function(){var nm=$('lN').value.trim().replace(/\s+/g,' '),p1=$('lP1').value,p2b=$('lP2').value;
   if(nm.split(' ').length<2){lerr('Ilagay ang full name (first at last name).');return}
@@ -1048,15 +1070,16 @@ $('secBio').onclick=function(){secCheck().then(function(x){
 $('secOff').onclick=function(){secCheck().then(function(x){delete x.v.cred;delete x.v.bw;delete x.v.biv;localStorage.setItem(VK,JSON.stringify(x.v));
   idb('del').catch(function(){}).then(function(){secDone('✅ Na-off ang biometrics. Passcode na lang ang pang-login.')})},function(){})};
 $('secWipe').onclick=function(){ask('BURAHIN LAHAT ng account, data at biometrics sa device na ito? Hindi na ito ma-recover kung walang backup.',function(){
-  [VK,DK,KEY,'stF','stL'].forEach(function(k){localStorage.removeItem(k)});idb('del').catch(function(){}).then(function(){location.reload()})})};
+  [VK,DK,KEY,'stF','stL'].forEach(function(k){localStorage.removeItem(k)});sesEnd();idb('del').catch(function(){}).then(function(){location.reload()})})};
 $('bLock').onclick=function(){lockUI(false)};
 document.querySelectorAll('.eye').forEach(function(b){b.onclick=function(){var i=$(b.getAttribute('data-for')),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'🙈':'👁️'}});
 ['pointerdown','keydown','touchstart'].forEach(function(e){document.addEventListener(e,function(){lastAct=Date.now()},{passive:true})});
-var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.hidden)hidAt=Date.now();else if(hidAt&&Date.now()-hidAt>15000)lockUI(true)});
+var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.hidden){hidAt=Date.now();sesTouch()}else if(hidAt){if(Date.now()-hidAt>=IDLE_MS)lockUI(true);else{lastAct=Date.now();sesTouch()}hidAt=0}});
+window.addEventListener('pagehide',function(){if(!document.hidden)sesTouch()});
 
 if(!cs){$('lSetup').style.display='none';$('lLogin').style.display='none';$('lS').textContent='';lerr('Hindi supported ng browser na ito ang encryption. I-open sa HTTPS o sa updated na browser.')}
-var APPV='2026-12-13.9';$('lV').textContent=$('ver').textContent='Version '+APPV;
-if(cs)bioAvail().then(function(a){bioOK=a;secUI();showLock(true)})
+var APPV='2026-12-17.1';$('lV').textContent=$('ver').textContent='Version '+APPV;
+if(cs)bioAvail().then(function(a){bioOK=a;secUI();sesResume().then(function(ok){if(!ok)showLock(true)})})
 </script>
 </body>
 </html>
