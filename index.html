@@ -206,8 +206,16 @@ body.botopen #upd{display:none!important}
    <button id="lPw" class="b-in">Log in</button></details>
  </div>
  <div id="lNo" style="display:none"><div class="mu" style="text-align:center;margin:10px 0">Wala pang account sa device na ito.</div>
-  <button id="lGoReg" class="b-in">Register / Create Account</button>
-  <button id="lRestore" style="background:transparent;border:1px solid var(--bd);color:inherit">📂 May backup file? I-restore dito</button><input type="file" id="lFile" accept=".json,application/json" style="display:none"></div>
+  <div id="lOld">
+   <div style="text-align:center;font-weight:700">May account ka na?</div>
+   <label for="lON">Full name</label><input id="lON" autocomplete="name" autocapitalize="words" placeholder="hal. Juan Dela Cruz">
+   <label for="lOP">Passcode</label><div class="pw"><input id="lOP" type="password" autocomplete="current-password"><button type="button" class="eye" data-for="lOP" aria-label="Ipakita o itago ang passcode">👁️</button></div>
+   <button type="button" id="lOGo" class="b-in">Log in</button>
+   <div class="mu" style="font-size:13px;line-height:1.5;margin:8px 0">Unang log in sa device na ito? Hihingin ang <b>backup file</b> mula sa lumang device (Settings ➜ Backup / Restore).</div>
+   <button type="button" id="lRestore" style="background:transparent;border:1px solid var(--bd);color:inherit">📂 Piliin ang backup file</button><input type="file" id="lFile" accept=".json,application/json" style="display:none">
+  </div>
+  <div class="mu" style="text-align:center;margin:14px 0 4px">Bago ka pa lang?</div>
+  <button id="lGoReg" class="b-in">Register / Create Account</button></div>
  <div class="err" id="lE"></div><div id="lSw" class="mu" style="text-align:center;margin-top:12px"></div><div class="mu" id="lV" style="text-align:center;font-size:11px;margin-top:6px"></div>
 </div>
 <div id="splash"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="rg" cx="60" cy="60" r="52"/><path class="ck" d="M38 62 L54 78 L84 44"/></svg><h2 id="spH"></h2><p>Binubuksan ang Shift Tracker…</p><div class="sbar"><i></i></div></div></div>
@@ -1046,7 +1054,7 @@ function startApp(d){if(d)S=d;S.alerts=S.alerts||{};S.logs=S.logs||{};S.sched=S.
 function resetForms(){['eI','eO','eRn','eRt','eNn','eNt','nT','nD','pHd','hRn','hRt','hNn','hNt','tS','tH'].forEach(function(i){$(i).value=''});
   ['eM','tM','bkM','secM'].forEach(function(i){$(i).textContent=''});$('eB').value=20;$('eD').value=ymd(Date.now());document.activeElement&&document.activeElement.blur();
   document.querySelectorAll('details').forEach(function(d){d.open=false});window.scrollTo(0,0);calM=''}
-function okLogin(dek,name,fresh,rec){localStorage.removeItem('stF');localStorage.removeItem('stL');DEK=dek;lastAct=Date.now();lerr('');['lP','lP1','lP2'].forEach(function(i){$(i).value=''});
+function okLogin(dek,name,fresh,rec){localStorage.removeItem('stF');localStorage.removeItem('stL');DEK=dek;lastAct=Date.now();lerr('');['lP','lP1','lP2','lOP'].forEach(function(i){$(i).value=''});
   sesSave(dek);
   if(started){if(fresh){resetForms();startApp(fresh);splash(name)}else hideLock();return}
   function go(d){started=true;startApp(d);if(name&&!S.me){S.me=name.trim().replace(/\s+/g,' ');save()}splash(name||S.me);}
@@ -1065,9 +1073,20 @@ function bioLogin(auto){if(!gate())return;var v=vault();if(!v||!v.cred||!documen
 $('lBio').onclick=function(){bioLogin(false)};
 $('lGoReg').onclick=function(){lView='register';lerr('');lRender()};
 $('lRestore').onclick=function(){$('lFile').click()};
+var oldB=null;
 $('lFile').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){var d;try{d=JSON.parse(r.result)}catch(e){}
-  if(d&&d.st&&d.vault&&typeof d.data==='string'&&d.vault.wd&&d.vault.ks){localStorage.setItem(VK,JSON.stringify(d.vault));localStorage.setItem(DK,d.data);sesEnd();idb('del').catch(function(){}).then(function(){location.reload()})}
-  else lerr('Hindi valid ang backup file. (Lumang backup? Mag-register muna, tapos i-restore sa loob ng app.)')};r.readAsText(f)};
+  if(d&&d.st&&d.vault&&typeof d.data==='string'&&d.vault.wd&&d.vault.ks){oldB=d;lerr('');$('lRestore').textContent='✅ '+f.name;if(d.vault.nm&&!$('lON').value)$('lON').value=d.vault.nm;if($('lON').value&&$('lOP').value)$('lOGo').onclick()}
+  else{oldB=null;$('lRestore').textContent='📂 Piliin ang backup file';lerr('Hindi valid ang backup file. (Lumang backup? Mag-register muna, tapos i-restore sa loob ng app.)')}};r.readAsText(f)};
+$('lOGo').onclick=function(){if(!gate())return;var nm=$('lON').value,pw=$('lOP').value,d=oldB;
+  if(!nm.trim()||!pw){lerr('Ilagay ang full name at passcode.');return}
+  if(!d){lerr('Piliin ang backup file ng account mo para makapag-log in dito.');$('lFile').click();return}
+  var v=d.vault,dek;lerr('Chine-check…');
+  pb(pw+'\u0000'+nn(nm),ub(v.ks),v.it).then(function(k){return unwrap(v.wd,ub(v.wiv),k,true)}).then(function(k){dek=k;
+    var p=d.data.split('.');return cs.decrypt({name:'AES-GCM',iv:ub(p[0])},k,ub(p[1]))}).then(function(){
+    // ang fingerprint ay para lang sa lumang device
+    delete v.cred;delete v.bw;delete v.biv;if(!v.nm)v.nm=nm.trim().replace(/\s+/g,' ');
+    try{localStorage.setItem(DK,d.data);localStorage.setItem(VK,JSON.stringify(v))}catch(e){lerr('Puno na ang storage ng device.');return}
+    idb('del').catch(function(){});oldB=null;$('lON').value='';$('lOP').value='';okLogin(dek,v.nm)},function(){bad()})};
 $('lGo').onclick=function(){var nm=$('lN').value.trim().replace(/\s+/g,' '),p1=$('lP1').value,p2b=$('lP2').value;
   if(nm.split(' ').length<2){lerr('Ilagay ang full name (first at last name).');return}
   if(p1.length<6){lerr('Dapat at least 6 characters ang passcode.');return}if(p1!==p2b){lerr('Hindi match ang dalawang passcode.');return}
@@ -1107,7 +1126,7 @@ var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.
 window.addEventListener('pagehide',function(){if(!document.hidden)sesTouch()});
 
 if(!cs){$('lSetup').style.display='none';$('lLogin').style.display='none';$('lS').textContent='';lerr('Hindi supported ng browser na ito ang encryption. I-open sa HTTPS o sa updated na browser.')}
-var APPV='2026-12-17.2';$('lV').textContent=$('ver').textContent='Version '+APPV;
+var APPV='2026-12-17.4';$('lV').textContent=$('ver').textContent='Version '+APPV;
 if(cs)bioAvail().then(function(a){bioOK=a;secUI();sesResume().then(function(ok){if(!ok)showLock(true)})})
 </script>
 </body>
