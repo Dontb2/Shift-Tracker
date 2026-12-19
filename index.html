@@ -952,14 +952,8 @@ window.addEventListener('scroll',topUI,{passive:true});topUI();
 $('toTop').onclick=function(){var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;window.scrollTo({top:0,behavior:rm?'auto':'smooth'})};
 
 /* ===== OFFLINE + AUTO-UPDATE ===== */
-var offTxt='';
-function netUI(){$('net').textContent=(navigator.onLine?'🟢 Online':'📴 Offline')+offTxt}
-/* tagasuri: handa ba ang offline mode sa device na ito? */
-function offCheck(){var ok=location.protocol==='https:'||location.hostname==='localhost';
-  if(!('serviceWorker' in navigator)||!ok){offTxt=' • ⚠️ Hindi gagana ang offline: buksan sa https link ng app (hindi file o http)';netUI();return}
-  navigator.serviceWorker.getRegistration().then(function(r){if(!r||!r.active){offTxt=' • ⏳ Inihahanda ang offline…';netUI();return}
-    return caches.match('index.html').then(function(m){offTxt=m?' • ✅ Handa offline':' • ⏳ Inihahanda ang offline…';netUI()})}).catch(function(){})}
-setTimeout(offCheck,2500);setInterval(offCheck,20000);
+function netUI(){$('net').textContent=navigator.onLine?'🟢 Online':'📴 Offline'}
+
 window.addEventListener('online',netUI);window.addEventListener('offline',netUI);netUI();
 $('updB').onclick=function(){location.reload()};
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){window.addEventListener('load',function(){
@@ -1219,7 +1213,7 @@ var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.
 window.addEventListener('pagehide',function(){if(!document.hidden)sesTouch()});
 
 if(!cs){$('lSetup').style.display='none';$('lLogin').style.display='none';$('lS').textContent='';lerr('Hindi supported ng browser na ito ang encryption. I-open sa HTTPS o sa updated na browser.')}
-var APPV='2026-12-20.6';$('lV').textContent=$('ver').textContent='Version '+APPV;
+var APPV='2026-12-20.7';$('lV').textContent=$('ver').textContent='Version '+APPV;
 if(cs)bioAvail().then(function(a){bioOK=a;secUI();sesResume().then(function(ok){if(!ok)showLock(true)})})
 </script>
 </body>

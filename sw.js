@@ -1,5 +1,5 @@
 /* Shift Tracker service worker. Palitan ang VERSION sa bawat bagong release para mag-update ang mga phone. */
-var VERSION='2026-12-20.6',V='shift-tracker-'+VERSION,SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
+var VERSION='2026-12-20.7',V='shift-tracker-'+VERSION,SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(SHELL.map(function(u){return fetch(u,{cache:'reload'}).then(function(r){if(!r.ok)throw 0;return c.put(u,r)}).catch(function(){if(u==='index.html'||u==='./')throw 0})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 function clean(m){if(!m||!m.redirected)return m;return m.blob().then(function(b){return new Response(b,{status:m.status,statusText:m.statusText,headers:m.headers})})}
