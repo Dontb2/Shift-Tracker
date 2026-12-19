@@ -789,12 +789,11 @@ function appReset(){drwClose();botClose();$('botL').innerHTML='';aiH=[];$('clP')
 $('cpB').onclick=function(){var v=vault(),o=$('cp0').value,a=$('cp1').value,b=$('cp2').value,say=function(m){$('cpM').textContent=m},btn=this;if(!v)return;
   if(!o)return say('Ilagay ang kasalukuyang passcode.');if(a.length<6)return say('Dapat at least 6 characters ang bagong passcode.');
   if(a!==b)return say('Hindi match ang dalawang bagong passcode.');if(a===o)return say('Kapareho ito ng dati. Gumamit ng bago.');
-  if(!gate())return say($('lE').textContent);if(clGetL('stC')&&!navigator.onLine)return say('Kailangan ng internet para mapalitan din ang passcode online.');say('Pinapalitan…');btn.disabled=true;var nm=nn(v.nm||S.me||'');
+  if(!gate())return say($('lE').textContent);say('Pinapalitan…');btn.disabled=true;var nm=nn(v.nm||S.me||'');
   pb(o+'\u0000'+nm,ub(v.ks),v.it).then(function(k){return unwrap(v.wd,ub(v.wiv),k,true)}).then(function(dek){
     localStorage.removeItem('stF');localStorage.removeItem('stL');var ks=rnd(16),wiv=rnd(12);
     return pb(a+'\u0000'+nm,ks,v.it).then(function(kek){return wrap(dek,wiv,kek)}).then(function(w){var x=vault();x.ks=b64(ks);x.wiv=b64(wiv);x.wd=w;localStorage.setItem(VK,JSON.stringify(x));sesSave(dek);
-      if(clGetL('stC'))Promise.all([clToken(),clPass(x.nm||S.me,a)]).then(function(r){return clApi('update',{idToken:r[0].id,password:r[1],returnSecureToken:true})})
-        .then(function(j){return clKeep({id:j.idToken,rt:j.refreshToken,uid:j.localId,exp:Date.now()+3500000})}).then(clDirty).catch(function(e){clReset();clMsg('Hindi napalitan ang passcode online. '+clWhy(e))});
+      if(clGetL('stC'))clPass(x.nm||S.me,a).then(function(ap){return enc(JSON.stringify({p:ap}))}).then(function(c){localStorage.setItem('stCP',c);localStorage.setItem('stCD',Date.now()+':q');clSync()});
       cpClear();say('✅ Napalitan na ang passcode. Mag-download ng bagong backup, dahil ang lumang backup ay lumang passcode pa rin ang gamit.')}).catch(function(){say('Hindi napalitan. Subukan ulit.')})
   },function(){bad();say($('lE').textContent)}).then(function(){btn.disabled=false},function(){btn.disabled=false})};
 
@@ -1001,7 +1000,7 @@ function clGetL(k){return localStorage.getItem(k)}
 function clMsg(m){clNote=m;clUI()}
 function clUI(){var on=!!clGetL('stC'),cf=!!clGetL('stCX');$('clCf').style.display=cf?'':'none';$('clSy').style.display=on&&!cf?'':'none';$('clGo').textContent=on?'Ikonekta ulit':'I-on ang online account';
   $('clM').textContent=cf?'⚠️ Magkaiba ang data sa device na ito at ang nasa online. Pumili sa ibaba.':clNote||(on?'✅ Naka-on':'⛔ Naka-off: nasa device na ito lang ang data.')}
-function clReset(){clTok=null;clNote='';['stC','stCT','stCD','stCX'].forEach(function(k){localStorage.removeItem(k)})}
+function clReset(){clTok=null;clNote='';['stC','stCT','stCD','stCX','stCP'].forEach(function(k){localStorage.removeItem(k)})}
 function clReq(url,o){o.credentials='omit';var c=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(c)c.abort()},12000);if(c)o.signal=c.signal;return fetch(url,o).then(function(r){clearTimeout(tm);return r},function(e){clearTimeout(tm);throw e}).then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok)throw {st:r.status,m:(j.error&&(j.error.message||j.error.status))||''};return j})})}
 function clApi(op,body){return clReq('https://identitytoolkit.googleapis.com/v1/accounts:'+op+'?key='+CL_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
 function clMail(nm){return cs.digest('SHA-256',te.encode('shift:'+nn(nm))).then(function(h){return 'u'+Array.prototype.map.call(new Uint8Array(h),function(x){return p2(x.toString(16))}).join('').slice(0,40)+'@shifttracker.invalid'})}
@@ -1033,8 +1032,10 @@ function clErr(e){var m=(e&&e.m)||'';
   else if(e.st===403)clMsg('Hindi pumayag ang database (403). I-check ang Rules sa Firestore.');
   else if(e.st===404)clMsg('Wala pang Firestore database sa project.');
   else clMsg('Hindi naka-sync (error '+e.st+' '+m.slice(0,60)+').')}
+function clPw(){var q=clGetL('stCP');if(!q)return Promise.resolve();return dec(q).then(function(o){return clToken().then(function(t){return clApi('update',{idToken:t.id,password:o.p,returnSecureToken:true})}).then(function(j){return clKeep({id:j.idToken,rt:j.refreshToken,uid:j.localId,exp:Date.now()+3500000})}).then(function(){localStorage.removeItem('stCP')})})}
+setInterval(function(){if(DEK&&clGetL('stC')&&clGetL('stCD')&&!clGetL('stCX')&&navigator.onLine)clSync()},60000);
 function clSync(){clQ=clQ.then(function(){if(!DEK||!clGetL('stC')||clGetL('stCX')||!navigator.onLine)return;
-  return wq.then(clToken).then(function(t){return clDoc(t).then(function(doc){
+  return wq.then(clPw).then(clToken).then(function(t){return clDoc(t).then(function(doc){
     var dirty=clGetL('stCD');
     if(!doc)return clPut(t,'').then(function(){clMsg('✅ Na-upload ang data.')});
     if(doc.updateTime!==clGetL('stCT')){
@@ -1203,7 +1204,7 @@ $('secBio').onclick=function(){secCheck().then(function(x){
 $('secOff').onclick=function(){secCheck().then(function(x){delete x.v.cred;delete x.v.bw;delete x.v.biv;localStorage.setItem(VK,JSON.stringify(x.v));
   idb('del').catch(function(){}).then(function(){secDone('✅ Na-off ang biometrics. Passcode na lang ang pang-login.')})},function(){})};
 $('secWipe').onclick=function(){ask('BURAHIN LAHAT ng account, data at biometrics sa device na ito? Hindi na ito ma-recover kung walang backup.',function(){
-  [VK,DK,KEY,'stF','stL','stC','stCT','stCD','stCX'].forEach(function(k){localStorage.removeItem(k)});sesEnd();idb('del').catch(function(){}).then(function(){location.reload()})})};
+  [VK,DK,KEY,'stF','stL','stC','stCT','stCD','stCX','stCP'].forEach(function(k){localStorage.removeItem(k)});sesEnd();idb('del').catch(function(){}).then(function(){location.reload()})})};
 $('bLock').onclick=function(){lockUI(false)};
 document.querySelectorAll('.eye').forEach(function(b){b.onclick=function(){var i=$(b.getAttribute('data-for')),s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'🙈':'👁️'}});
 ['pointerdown','keydown','touchstart'].forEach(function(e){document.addEventListener(e,function(){lastAct=Date.now()},{passive:true})});
@@ -1211,7 +1212,7 @@ var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.
 window.addEventListener('pagehide',function(){if(!document.hidden)sesTouch()});
 
 if(!cs){$('lSetup').style.display='none';$('lLogin').style.display='none';$('lS').textContent='';lerr('Hindi supported ng browser na ito ang encryption. I-open sa HTTPS o sa updated na browser.')}
-var APPV='2026-12-20.3';$('lV').textContent=$('ver').textContent='Version '+APPV;
+var APPV='2026-12-20.4';$('lV').textContent=$('ver').textContent='Version '+APPV;
 if(cs)bioAvail().then(function(a){bioOK=a;secUI();sesResume().then(function(ok){if(!ok)showLock(true)})})
 </script>
 </body>
