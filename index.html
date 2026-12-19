@@ -1211,7 +1211,7 @@ var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.
 window.addEventListener('pagehide',function(){if(!document.hidden)sesTouch()});
 
 if(!cs){$('lSetup').style.display='none';$('lLogin').style.display='none';$('lS').textContent='';lerr('Hindi supported ng browser na ito ang encryption. I-open sa HTTPS o sa updated na browser.')}
-var APPV='2026-12-20.2';$('lV').textContent=$('ver').textContent='Version '+APPV;
+var APPV='2026-12-20.3';$('lV').textContent=$('ver').textContent='Version '+APPV;
 if(cs)bioAvail().then(function(a){bioOK=a;secUI();sesResume().then(function(ok){if(!ok)showLock(true)})})
 </script>
 </body>
