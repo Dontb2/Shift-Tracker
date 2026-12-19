@@ -1013,7 +1013,7 @@ function clToken(){if(clTok&&Date.now()<clTok.exp)return Promise.resolve(clTok);
   return dec(clGetL('stC')).then(function(x){return clReq('https://securetoken.googleapis.com/v1/token?key='+CL_KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(x.rt)})})
   .then(function(j){var t={id:j.id_token,rt:j.refresh_token,uid:j.user_id,exp:Date.now()+3500000};return clKeep(t).then(function(){return t})})}
 function clUrl(uid){return 'https://firestore.googleapis.com/v1/projects/'+CL_PID+'/databases/(default)/documents/vaults/'+uid}
-function clDoc(t){return clReq(clUrl(t.uid),{headers:{Authorization:'Bearer '+t.id}}).catch(function(e){if(e.st===404&&!/database/i.test(e.m))return null;throw e})}
+function clDoc(t){return clReq(clUrl(t.uid),{headers:{Authorization:'Bearer '+t.id}}).catch(function(e){if(e.st===404&&!/does not exist|not exist for project/i.test(e.m))return null;throw e})}
 /* pre: '' = bagong record lang, null = patungan, iba = kung hindi pa nagbago */
 function clPut(t,pre){var v=vault(),mark=clGetL('stCD');delete v.cred;delete v.bw;delete v.biv;
   return clReq(clUrl(t.uid)+(pre===null?'':pre?'?currentDocument.updateTime='+encodeURIComponent(pre):'?currentDocument.exists=false'),{method:'PATCH',headers:{Authorization:'Bearer '+t.id,'Content-Type':'application/json'},
@@ -1211,7 +1211,7 @@ var hidAt=0;document.addEventListener('visibilitychange',function(){if(document.
 window.addEventListener('pagehide',function(){if(!document.hidden)sesTouch()});
 
 if(!cs){$('lSetup').style.display='none';$('lLogin').style.display='none';$('lS').textContent='';lerr('Hindi supported ng browser na ito ang encryption. I-open sa HTTPS o sa updated na browser.')}
-var APPV='2026-12-17.5';$('lV').textContent=$('ver').textContent='Version '+APPV;
+var APPV='2026-12-20.1';$('lV').textContent=$('ver').textContent='Version '+APPV;
 if(cs)bioAvail().then(function(a){bioOK=a;secUI();sesResume().then(function(ok){if(!ok)showLock(true)})})
 </script>
 </body>
